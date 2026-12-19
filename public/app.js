@@ -29,7 +29,6 @@ try{state=JSON.parse(localStorage.getItem(key))}catch{localOK=false}
 if(!state)state=seed();
 // Keep existing listings and their allocation IDs when upgrading older kitchens.
 for(const l of state.listings)if(l.kind==='Arz')l.kind='Satış';
-for(const l of state.listings)if(l.demo&&l.kind==='Satış'){l.phone??='+90 555 000 00 00';l.email??='ornek.satici@dongu.example'}
 state.prices??=[];
 state.monthPlans??={};
 state.expenses??=[];
@@ -77,7 +76,7 @@ function cards(){
 }
 function plans(){
  if(!state.plans.length)return empty('Dağıtım planı boş','Bir ilanda “Eşleşmeleri gör” seçeneğini kullanarak dağıtım planı hazırlayın.',act('businessTab','İlanları incele','btn','','market'));
- return `<div class="panel"><div class="row"><h3>Planlanan dağılım</h3><strong>${money(stats(state).worth)}</strong></div><p>Malzeme bedeli satış fiyatına göre hesaplanır. Nakliye hariçtir. Planlar hiçbir işletmeye gönderilmez.</p>${state.plans.map(p=>`<div class="dataRow"><div><b>${safe(listing(p.a).type)} · ${n(p.kg)} kg</b><p>${safe(listing(p.a).company)} → ${safe(listing(p.b).company)}${p.demo?' · Örnek':''}</p>${contactLine(listing(p.a))}${!listing(p.a)?.phone&&!listing(p.a)?.email&&p.phone||p.email?`<p class="contactLine">İletişim: ${p.phone?safe(p.phone):''}${p.phone&&p.email?' · ':''}${p.email?safe(p.email):''}</p>`:''}</div><strong>${money(p.kg*p.price)}</strong>${small('cancelPlan','Plandan çıkar','delete',p.id)}</div>`).join('')}</div>`
+ return `<div class="panel"><div class="row"><h3>Planlanan dağılım</h3><strong>${money(stats(state).worth)}</strong></div><p>Malzeme bedeli satış fiyatına göre hesaplanır. Nakliye hariçtir. Planlar hiçbir işletmeye gönderilmez.</p>${state.plans.map(p=>`<div class="dataRow"><div><b>${safe(listing(p.a).type)} · ${n(p.kg)} kg</b><p>${safe(listing(p.a).company)} → ${safe(listing(p.b).company)}${p.demo?' · Örnek':''}</p></div><strong>${money(p.kg*p.price)}</strong>${small('cancelPlan','Plandan çıkar','delete',p.id)}</div>`).join('')}</div>`
 }
 const item=i=>state.items.find(x=>x.id===i);
 function pantry(){
@@ -135,25 +134,27 @@ const cash='type="number" min="0" max="99999999" step="0.01" inputmode="decimal"
 const field='maxlength="72" pattern=".*\\S.*"';
 const two=(a,b)=>`<div class="two">${a+b}</div>`;
 function newListing(){
+ const contactEnabled=kind==='Talep',contactDisabled=contactEnabled?'':' disabled',contactHidden=contactEnabled?'':' hidden';
  popup('İlan oluştur',form('listingForm',
  select('İlan türü','kind',['Satış','Talep'],kind==='Talep'?kind:'Satış')+
  '<p class="hint">Satmak istediğiniz malzeme için “Satış”, aradığınız malzeme için “Talep” seçin.</p>'+
  two(input('İşletme adı','company',field),input('Şehir','city',field,'Manisa'))+
  two(select('Malzeme grubu','group',materials,cat),select('Malzeme türü','type',types[cat]||types.Tekstil))+
   two(input('Miktar (kg)','kg','type="number" min="1" max="99999999" step="1"'),input('Birim fiyat (₺/kg)','price',cash))+
-  two(input('Telefon numarası','phone','type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+90 555 000 00 00"'),input('E-posta adresi','email','type="email" autocomplete="email" maxlength="160" placeholder="ornek@firma.com"'))+
-  '<p class="hint">Talep ilanında kendi iletişim bilgilerinizi, satış ilanında işletmenin iletişim bilgilerini girin.</p><p class="hint">Talep için ödeyeceğiniz en yüksek birim fiyatı yazın.</p><label>Malzeme özellikleri<textarea rows="3" name="note" maxlength="360" placeholder="Ölçü, kalite, teslim şartları…"></textarea></label><p class="hint">Bu prototipte ilanlar yalnızca kendi tarayıcınızda görünür.</p>','İlanı kaydet'));
+  `<div id="listingContactFields"${contactHidden}>`+
+  two(input('Telefon numarası','phone',`type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+90 555 000 00 00"${contactDisabled}`),input('E-posta adresi','email',`type="email" autocomplete="email" maxlength="160" placeholder="ornek@firma.com"${contactDisabled}`))+
+  '</div>'+
+  '<p class="hint">Telefon ve e-posta yalnızca talep ilanı için sorulur.</p><p class="hint">Talep için ödeyeceğiniz en yüksek birim fiyatı yazın.</p><label>Malzeme özellikleri<textarea rows="3" name="note" maxlength="360" placeholder="Ölçü, kalite, teslim şartları…"></textarea></label><p class="hint">Bu prototipte ilanlar yalnızca kendi tarayıcınızda görünür.</p>','İlanı kaydet'));
 }
-const contactLine=l=>l?.kind==='Satış'&&(l.phone||l.email)?`<p class="contactLine">Satıcı iletişimi: ${l.phone?safe(l.phone):''}${l.phone&&l.email?' · ':''}${l.email?safe(l.email):''}</p>`:'';
 function details(l){
  popup(safe(l.type),`<p>${safe(l.company)} · ${safe(l.city)}${l.demo?' · Örnek işletme':''}</p>
- ${metrics([['İlan türü',l.kind],['Toplam miktar',n(l.kg)+' kg'],['Kalan miktar',n(available(state,l))+' kg'],[l.kind==='Satış'?'Birim fiyat':'Birim fiyat üst sınırı',money(l.price)+'/kg']])}${contactLine(l)}<p>${safe(l.note)||'Ek açıklama girilmedi.'}</p><div class="submit">${!l.demo?act('removeListing','İlanı sil','danger','delete',l.id):''}${available(state,l)?act('match','Eşleşmeleri gör','btn','',l.id):'<b>Tümü planlandı</b>'}</div>`)
+ ${metrics([['İlan türü',l.kind],['Toplam miktar',n(l.kg)+' kg'],['Kalan miktar',n(available(state,l))+' kg'],[l.kind==='Satış'?'Birim fiyat':'Birim fiyat üst sınırı',money(l.price)+'/kg']])}<p>${safe(l.note)||'Ek açıklama girilmedi.'}</p><div class="submit">${!l.demo?act('removeListing','İlanı sil','danger','delete',l.id):''}${available(state,l)?act('match','Eşleşmeleri gör','btn','',l.id):'<b>Tümü planlandı</b>'}</div>`)
 }
 function match(l){
  const rows=propose(state,l);
  const pairs=rows.map(p=>{
   const other=listing(l.kind==='Satış'?p.b:p.a);
-   return `<div class="pair"><div class="row"><b>${safe(other.company)}</b><strong>${n(p.kg)} kg</strong></div><span>${safe(other.city)} · ${sameCity(l,other)?'Aynı şehir':'Şehir dışı'} · ${money(p.price)}/kg${other.demo?' · Örnek':''}</span>${contactLine(other)}<p>${safe(other.note)}</p></div>`
+   return `<div class="pair"><div class="row"><b>${safe(other.company)}</b><strong>${n(p.kg)} kg</strong></div><span>${safe(other.city)} · ${sameCity(l,other)?'Aynı şehir':'Şehir dışı'} · ${money(p.price)}/kg${other.demo?' · Örnek':''}</span><p>${safe(other.note)}</p></div>`
  }).join('');
  popup('Önerilen dağıtım',`<p>${safe(l.company)} · ${l.kind} · ${safe(l.type)} · ${n(available(state,l))} kg</p>`+(rows.length?`<p>Tür ve fiyatı uyan ilanlar arasından önce aynı şehir, sonra avantajlı fiyat ve yüksek kapasite tercih edilir.</p>${pairs}
  ${metrics([['Eşleşen miktar',n(totalKg(rows))+' kg'],['Kalan',n(available(state,l)-totalKg(rows))+' kg'],['Satış fiyatıyla toplam',money(sum(rows,p=>p.price*p.kg))]])}
@@ -227,6 +228,10 @@ document.addEventListener('change',e=>{
  if(e.target.id==='financeMonth'){changeBudgetMonth(e.target.value);return}
  if(e.target.id==='priceProduct')selectPriceProduct(e.target.value);
  if(e.target.id==='chartStore'){priceStore=e.target.value;$('#pricePlot').innerHTML=chartBody(currentProduct())}
+ if(e.target.name==='kind'){
+  const fields=$('#listingContactFields'),enabled=e.target.value==='Talep';
+  if(fields){fields.hidden=!enabled;fields.querySelectorAll('input').forEach(input=>{input.disabled=!enabled;input.required=enabled})}
+ }
  if(e.target.name==='group')$('#listingForm').elements.type.innerHTML=opts(types[e.target.value]);
  if(['typefilter','kind'].includes(e.target.id)){kind=$('#kind').value;cat=$('#typefilter').value;$('#marketGrid').innerHTML=cards()}
 });

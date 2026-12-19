@@ -219,7 +219,6 @@ form .hint{margin-top:-6px}
 @media(max-width:375px){.two{grid-template-columns:1fr}.hero h1{font-size:2.6rem}.portal img,.portal.b2c img{width:42%;bottom:25%}.impact svg{display:none}.foot span{font-size:.74rem}.portal{padding:18px}.foodrow .time{font-size:.82rem}.intro .btn{padding:10px}.filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-.contactLine{font-size:.88rem}
 .pantryMenu a{display:flex;justify-content:center;gap:6px;padding:10px 2px 13px;border-bottom:3px solid transparent;color:var(--muted);font-size:.935rem;font-weight:700;white-space:nowrap}
 .pantryMenu a[aria-current],.pantryMenu a:hover{color:var(--green);border-color:#227652}
 .priceLink{color:#166848;margin-top:6px;font-size:.855rem}

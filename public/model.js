@@ -29,7 +29,7 @@ function seed(){
  ['Talep','Renksiz cam','Batı Cam','Manisa',420,3,'Ayrıştırılmış renksiz cam aranıyor.'],
  ['Talep','PET','İz Ambalaj','İzmir',600,13,'Renksiz PET için numune talep ediyoruz.']
  ];
- return {listings:arr.map(([kind,type,company,city,kg,price,note])=>({id:id(),kind,type,company,city,kg,price,note,phone:kind==='Satış'?'+90 555 000 00 00':'',email:kind==='Satış'?'ornek.satici@dongu.example':'',demo:true})),plans:[],budget:3500,
+ return {listings:arr.map(([kind,type,company,city,kg,price,note])=>({id:id(),kind,type,company,city,kg,price,note,demo:true})),plans:[],budget:3500,
  items:[['Yoğurt',1,'kg',89,1,'STT'],['Domates',750,'g',49,2,'Tahmini'],['Ispanak',1,'demet',45,2,'Tahmini'],['Yumurta',6,'adet',65,6,'TETT'],['Pirinç',1,'kg',105,105,'TETT'],['Makarna',500,'g',39,155,'TETT'],['Elma',1,'kg',65,5,'Tahmini']].map(([name,qty,unit,price,left,label])=>({id:id(),name,qty,unit,price,date:day(left),label,bought:day(),status:'active',demo:true}))};
 }
 const groupOf=t=>materials.find(k=>types[k].includes(t));
