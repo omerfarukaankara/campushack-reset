@@ -7,7 +7,7 @@ const icons={
  pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>',
  add:'<path d="M5 12h14M12 5v14"/>',search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
  edit:'<path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15z"/>',delete:'<path d="M3 6h18M5 6l1 15h12l1-15M9 6V3h6v3M10 10v7m4-7v7"/>',
- leaf:'<path d="M5 18C-2 3 17 6 21 2c1 14-4 21-16 16Zm-2 4 12-12"/>',box:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
+ leaf:'<path d="M5 18C-2 3 17 6 21 2c1 14-4 21-16 16Zm-2 4 12-12"/>',heart:'<path d="M20.8 8.6c0 5.2-8.8 11.4-8.8 11.4S3.2 13.8 3.2 8.6A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 8.8 2.3Z"/>',box:'<path d="m3 7 9-5 9 5v10l-9 5-9-5zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
  wallet:'<path d="M21 9V6H5a2 2 0 0 1 0-4h12v4M3 4v15a2 2 0 0 0 2 2h16v-5m0-6h-5a3 3 0 0 0 0 6h5z"/>',
  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
  layers:'<path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/>',
@@ -55,7 +55,7 @@ function save(msg){
 }
 const path=()=>location.hash.slice(1).split('?')[0];
 function header(page){
- const links=[['anasayfa','Ana sayfa'],['kurumsal','Kurumsal'],['bireysel','Bireysel'],['nasil','Nasıl çalışır?']];
+ const links=[['anasayfa','Ana sayfa'],['kurumsal','Kurumsal'],['bireysel','Bireysel'],['nasil','Nasıl çalışır?'],['engelsiz','Engelsiz yaşam']];
  return `<header><div class="wrap top">${brand}<nav id="nav">${links.map(([k,v])=>`<a href="#${k}" ${page===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav><div class="right"><a class="impact" href="#etki">${ic('chart',19)}Etki paneli</a><button type="button" class="hamb" data-act="menu" aria-label="Menü" aria-controls="nav" aria-expanded="false">${ic('menu',25)}</button></div></div></header>`;
 }
 function footer(){return `<footer><div class="wrap foot">${brand}<span>CampusHack 2026 · Manisa</span><div><a href="#nasil">Nasıl çalışır?</a>${act('about','Proje hakkında','text')}</div></div></footer>`}
@@ -125,12 +125,22 @@ function impact(){
  ${metrics([['Tüketilen ürün',s.used.length],['İsraf edilen ürün',s.discarded.length],['İsraf maliyeti',money(sum(s.discarded,i=>i.price))]])}
  <p>İsraf maliyeti, israf olarak işaretlediğin ürünlerin toplam alış tutarıdır.</p><a href="#bireysel" class="btn light">Mutfağım</a></div></section>`
 }
+function engelsiz(){
+ const institutions=[
+  ['Türkiye Omurilik Felçlileri Derneği','Ortopedik engelli bireylerin tıbbi, mesleki, ekonomik ve sosyal yaşama katılımını destekleyen çalışmalar yürütür.','+90 212 661 16 61','iletisim@tofd.org.tr','https://tofd.org.tr/'],
+  ['Türkiye Spastik Çocuklar Vakfı','Cerebral Palsy’li çocuklar ve aileleri için özel eğitim, rehabilitasyon ve sosyal destek çalışmaları yürütür.','0850 220 07 07','info@tscv.org.tr','https://www.tscv.org.tr/PageContent/tr/iletisim/1320'],
+  ['Altınokta Körler Derneği','Görme engelli bireylerin eğitim, istihdam, kültür ve bağımsız yaşam olanaklarına erişimini destekler.','0 312 363 77 46','altinokta1950@gmail.com','https://www.altinokta.org.tr/']
+ ];
+ return intro('Dayanışma','Engelsiz yaşam','Ham maddeyi sosyal faydaya dönüştürün. İşletmelerin kullanılabilir malzemeleri, engelli bireylere yönelik destek çalışmalarına kaynak olabilir.',act('businessTab','Kurumsal pazara git','btn','box','market'))+
+ `<section class="supportIntro panel"><div class="badge">${ic('leaf',24)}</div><h2>Ham madde karşılığı destek</h2><p>İşletmeler üretim fazlasını veya yeniden değerlendirilebilir ham maddelerini ilan eder. Hayır kurumları uygun ilanı seçerek işletmeyle doğrudan iletişime geçer. Satış, bağış veya takas koşulları taraflarca belirlenir ve kurumun engelli bireylere yönelik eğitim, erişilebilirlik, ekipman veya istihdam çalışmalarına katkı sağlar.</p><div class="supportFlow"><div><strong>1</strong><span>İşletme malzemeyi ilan eder</span></div><div><strong>2</strong><span>Kurum uygun malzemeyi seçer</span></div><div><strong>3</strong><span>Destek doğrudan kuruma ulaşır</span></div></div><p class="hint">Döngü bu prototipte ödeme, bağış makbuzu, teslimat veya kurum onayı işlemez. İletişime geçmeden önce kurumun güncel bilgilerini ve iş birliği koşullarını kendi kanallarından doğrulayın.</p></section>
+ <section class="supportSection"><div class="row"><div><div class="eyebrow">İletişim noktaları</div><h2>Doğrudan kurumlarla görüşün</h2></div><p>İş birliği ve malzeme kabul koşullarını kurumlarla teyit edin.</p></div><div class="supportGrid">${institutions.map(([name,desc,phone,email,url])=>`<article class="supportCard"><div class="badge">${ic('heart',24)}</div><h3>${name}</h3><p>${desc}</p><dl><div><dt>Telefon</dt><dd><a href="tel:${phone.replace(/[^+\d]/g,'')}">${phone}</a></dd></div><div><dt>E-posta</dt><dd><a href="mailto:${email}">${email}</a></dd></div></dl><a class="text" href="${url}" target="_blank" rel="noopener noreferrer">Resmî iletişim sayfası ↗</a></article>`).join('')}</div></section>`
+}
 const metrics=arr=>arr.map(([label,v])=>`<div class="metric"><span>${label}</span><strong>${v}</strong></div>`).join('');
 function render(){
- const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact}[p];
+ const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p];
  app.className=page?'inner':'front';
  app.innerHTML=(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer();
- document.title=({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü'
+ document.title=({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü'
 }
 function route(){
  if(modal.open)modal.close();
