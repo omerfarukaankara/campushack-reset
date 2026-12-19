@@ -12,6 +12,8 @@
 .periodBar select{width:190px;font-weight:700;min-height:43px;padding-block:9px}
 .periodBar .switch button{min-height:34px;padding:6px 17px;font-size:.875rem}
 .finNotice{display:flex;align-items:center;gap:7px;font-size:.845rem;margin:11px 0 17px}
+.wageReference{color:#205737}
+.wageReference a{text-decoration:underline;text-underline-offset:2px;font-weight:700}
 .cashGrid,.adviceGrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px}
 .finance .panel{padding:clamp(20px,2.2vw,32px)}
 .finance h2{font-size:clamp(1.28rem,1.7vw,1.57rem);letter-spacing:-.04em}

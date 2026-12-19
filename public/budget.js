@@ -147,7 +147,7 @@ function budgetPage(menu){
  const controls=`<div class="switch">${[['mine','Kendi bütçem'],['demo','Örnek bütçe']].map(([k,v])=>`<button data-act="moneyView" data-id="${k}" aria-pressed="${finDemo===(k==='demo')}" class="${finDemo===(k==='demo')?'on':''}">${v}</button>`).join('')}</div>`;
  return intro('Bireysel','Bütçem','Gelirini, giderlerini ve ay sonunda ne kadar paran kalacağını gör.',act('moneyPlan','Gelir ve hedefler','btn white','wallet')+act('moneyAdd','Harcama ekle','btn','add'))+menu+
  `<div class="finance"><div class="row periodBar">${chooseMonth}${controls}</div>
- ${b.demo?sampleNotes(b):`<p class="finNotice">${ic('info',16)}${localOK?'Kayıtların bu tarayıcıda saklanır. Örnek ürünler ve raf fiyatları hesaba katılmaz.':'Kalıcı kayıt kapalı. Değişikliklerin sayfayı yenilediğinde kaybolur.'}</p>`}
+ ${b.demo?sampleNotes(b):`<p class="finNotice">${ic('info',16)}${localOK?'Kayıtların bu tarayıcıda saklanır. Örnek ürünler ve raf fiyatları hesaba katılmaz.':'Kalıcı kayıt kapalı. Değişikliklerin sayfayı yenilediğinde kaybolur.'}</p><p class="finNotice wageReference">${ic('wallet',16)}2026 net asgari ücret referansı: <b>${tl(wage2026)}</b> · <a href="${safe(wageSource)}" target="_blank" rel="noopener noreferrer">Resmî kaynak</a></p>`}
  <div class="cashGrid">${spendingGraph(b)}${summaryPanel(b)}</div>
  <div class="adviceGrid"><section><h3>${ic('layers',21)} Nereden kısabilirim?</h3><p>${safe(advice[0])}</p></section>
  <section><h3>${ic('leaf',21)} Neye bütçe ayırabilirim?</h3><p>${safe(advice[1])}</p></section></div>
@@ -195,8 +195,9 @@ function changeBudgetMonth(m){
 }
 function planForm(){
  const plan=state.monthPlans[finMonth]||{};
+ const incomeDefault=plan.income??(finMonth.startsWith('2026-')?wage2026:undefined);
  const fields=`<p class="hint">${periodTitle(finMonth)} · Kendi bütçem</p>`+
- input('Bu ay eline geçen toplam gelir (₺)','income',cash,plan.income)+
+ input('Bu ay eline geçen toplam gelir (₺)','income',cash,incomeDefault)+
  (finMonth.startsWith('2026-')?act('useWage','2026 net asgari ücretini kullan · 28.075,50 TL','text useWage','wallet'):'')+
  input('Birikim hedefi (₺)','goal',cash,plan.goal??0)+
  (finMonth===periodNow()?input('Bu ay ödenecek kalan tutar (₺)','pending',cash,plan.pending??0)+
