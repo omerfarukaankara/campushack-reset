@@ -59,6 +59,18 @@ function header(page){
  return `<header><div class="wrap top">${brand}<nav id="nav">${links.map(([k,v])=>`<a href="#${k}" ${page===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav><div class="right"><a class="impact" href="#etki">${ic('chart',19)}Etki paneli</a><button type="button" class="hamb" data-act="menu" aria-label="Menü" aria-controls="nav" aria-expanded="false">${ic('menu',25)}</button></div></div></header>`;
 }
 function footer(){return `<footer><div class="wrap foot">${brand}<span>CampusHack 2026 · Manisa</span><div><a href="#nasil">Nasıl çalışır?</a>${act('about','Proje hakkında','text')}</div></div></footer>`}
+let landingLang=(()=>{try{return localStorage.getItem('dongu-lang')==='en'?'en':'tr'}catch{return 'tr'}})();
+const landingText={
+ tr:{eyebrow:'COP31 · SIFIR ATIK',title:'Döngüye hoş geldin.',lead:'Üretim fazlasını, kullanılabilir ham maddeyi ve mutfaktaki kaynakları daha akıllı kullanmak için tasarlanmış bir sıfır atık prototipi.',enter:'Ana sayfaya geç',hint:'Kurumsal malzeme pazarı, bireysel mutfak takibi ve Engelsiz yaşam alanlarını keşfet.',about:'Proje hakkında',aboutText:'Döngü; işletmelerin üretim fazlasını değerlendirmesine, bireylerin mutfak kaynaklarını takip etmesine ve sosyal faydayı görünür kılmasına yardımcı olan bir CampusHack prototipidir.',how:'Nasıl çalışır?',howText:'Uygulama, kurumsal ilanları ve bireysel kayıtları tek bir akışta düzenler. Veriler bu prototipte cihazındaki tarayıcıda saklanır; gerçek teslimat veya ödeme işlemi yapılmaz.',step1:'1 · Malzemeyi veya kaydı ekle',step2:'2 · Uygun seçenekleri karşılaştır',step3:'3 · Etkini takip et',language:'Dil',loading:'Ana sayfa hazırlanıyor…'},
+ en:{eyebrow:'COP31 · ZERO WASTE',title:'Welcome to the loop.',lead:'A zero-waste prototype designed to help use surplus production, reusable raw materials and household resources more intelligently.',enter:'Enter the home page',hint:'Explore the business material market, personal kitchen tracking and Accessible life spaces.',about:'About the project',aboutText:'Döngü is a CampusHack prototype that helps businesses evaluate surplus production, individuals track kitchen resources and make social impact visible.',how:'How it works',howText:'The app brings business listings and personal records into one simple flow. In this prototype, data stays in your browser; no real delivery or payment is processed.',step1:'1 · Add a material or record',step2:'2 · Compare suitable options',step3:'3 · Track your impact',language:'Language',loading:'Preparing the home page…'}
+};
+function landing(){
+ const t=landingText[landingLang];
+ return `<div class="landingShell"><header class="landingHeader"><div class="wrap landingNav"><a class="brand" href="#giris" aria-label="Döngü giriş sayfası"><span class="donguMark"><img src="assets/dongu-logo.webp" width="1344" height="756" alt="Döngü" fetchpriority="high"></span></a><div class="landingLanguage" role="group" aria-label="${t.language}"><span>${t.language}</span><button type="button" data-act="language" data-id="tr" class="${landingLang==='tr'?'active':''}" aria-pressed="${landingLang==='tr'}">TR</button><button type="button" data-act="language" data-id="en" class="${landingLang==='en'?'active':''}" aria-pressed="${landingLang==='en'}">EN</button></div></div></header>
+ <main class="landingMain"><div class="wrap landingGrid"><section class="landingHero"><div class="landingEyebrow"><i></i>${t.eyebrow}</div><h1>${t.title}</h1><p>${t.lead}</p><button type="button" class="btn landingStart" data-act="enterApp">${t.enter} <span aria-hidden="true">→</span></button><small>${t.hint}</small></section><aside class="landingPreview" aria-label="Döngü özellikleri"><div class="landingOrb"><span>↻</span></div><div class="landingPreviewCard"><strong>3</strong><span>${landingLang==='tr'?'birbirine bağlı alan':'connected spaces'}</span></div><div class="landingPreviewCard"><strong>0</strong><span>${landingLang==='tr'?'atık hedefi':'waste goal'}</span></div></aside></div>
+ <section class="wrap landingInfo"><article><div class="landingIcon">01</div><h2>${t.about}</h2><p>${t.aboutText}</p></article><article><div class="landingIcon">02</div><h2>${t.how}</h2><p>${t.howText}</p><ol><li>${t.step1}</li><li>${t.step2}</li><li>${t.step3}</li></ol></article></section></main>
+ <div class="routeLoader" role="status" aria-live="polite"><div><span class="loaderRing"></span><p>${t.loading}</p></div></div></div>`
+}
 function home(){return `<section class="hero">${header(path()==='nasil'?'nasil':'anasayfa')}
  <div class="wrap heroText"><div class="eyebrow"><i></i>COP31 <b>·</b> SIFIR ATIK</div>
  <h1>Atık azalır,<br><span>değer çoğalır.</span></h1>
@@ -137,17 +149,19 @@ function engelsiz(){
 }
 const metrics=arr=>arr.map(([label,v])=>`<div class="metric"><span>${label}</span><strong>${v}</strong></div>`).join('');
 function render(){
- const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p];
- app.className=page?'inner':'front';
- app.dataset.page=p||'anasayfa';
- app.innerHTML=(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer();
- document.title=({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü'
+ const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p],isLanding=!p||p==='giris';
+ app.className=isLanding?'landing':page?'inner':'front';
+ app.dataset.page=isLanding?'giris':p||'anasayfa';
+ app.innerHTML=isLanding?landing():(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer();
+ document.documentElement.lang=landingLang;
+ document.title=(isLanding?'Döngü · Sıfır atık':({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü')
 }
 function route(){
  if(modal.open)modal.close();
  if(path()==='icerik')return;
  kind='Tümü';cat='Tüm malzemeler';query='';tab='market';pantryTab=({'?butce':'finance','?fiyat':'prices','?yaklasan':'near','?gecmis':'history'})[location.hash.slice('#bireysel'.length)]||'active';
  if(pantryTab==='finance')initBudgetView();
+ document.body.classList.remove('appLoading');
  render();if(path()==='nasil')$('#nasil').scrollIntoView();else window.scrollTo(0,0)
 }
 function popup(title,body){
@@ -212,14 +226,20 @@ function download(){
  const lines=['Döngü · '+fmt(day()),'Örnek kayıtlar dahil mi? '+([...state.listings,...state.items].some(i=>i.demo)?'Evet':'Hayır'),'','Kurumsal  /  Dağıtım planı','Planlanan malzeme '+n(s.allocated)+' kg','Tahmini işlem tutarı '+money(s.worth)+' (nakliye hariç)',...state.plans.map(p=>[listing(p.a).company+' → '+listing(p.b).company,listing(p.a).type,n(p.kg)+' kg',money(p.price*p.kg)].join(' · ')),'','Bireysel  /  Mutfak','Bu ayın bütçesi '+money(state.budget),'Bu ayın harcaması '+money(s.spent),'Tüm dönem tüketilen ürün '+s.used.length,'Tüm dönem israf edilen ürün '+s.discarded.length,'Toplam israf maliyeti '+money(sum(s.discarded,i=>i.price)),'','Rapor, yerel kayıtlardan oluşur. İşlemler ve çevresel etkiler doğrulanmamıştır.'];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='Dongu-'+day()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
 }
+function enterApp(){
+ document.body.classList.add('appLoading');
+ setTimeout(()=>{location.hash='anasayfa'},650)
+}
 function clearFilters(){kind='Tümü';query='';cat='Tüm malzemeler'}
 document.addEventListener('click',e=>{
  const action=e.target.closest('[data-act]');if(!action)return;
  const {act:a,id:k}=action.dataset;
  switch(a){
  case 'menu':{const opened=$('#nav').classList.toggle('open');action.setAttribute('aria-expanded',String(opened));action.innerHTML=ic(opened?'close':'menu',25);break}
+ case 'language':landingLang=k==='en'?'en':'tr';try{localStorage.setItem('dongu-lang',landingLang)}catch{}render();break;
+ case 'enterApp':enterApp();break;
  case 'close':modal.close();break;
- case 'about':popup('Döngü hakkında','<p>Döngü, CampusHack 2026 için COP31’in sıfır atık temasından esinlenen bağımsız bir prototiptir. COP31’in resmî hizmeti değildir.</p><p>Kurumsal alanda üretim fazlası için bir dağıtım planı hazırlayabilir, bireysel alanda mutfak bütçeni ve ürün tarihlerini takip edebilirsin.</p><p>Örnek işletmeler ve örnek mutfak kayıtları kurgusaldır. Fiyat arşivi, kaynak bağlantıları verilen tarihli market fiyatlarından oluşur. Kendi verilerin bu tarayıcıda tutulur. İlanlar ve planlar üçüncü taraflara gönderilmez.</p>');break;
+ case 'about':popup('Döngü hakkında','<p>Döngü, CampusHack 2026 için COP31’in sıfır atık temasından esinlenen bağımsız bir prototiptir. COP31’in resmî hizmeti değildir.</p><p>Kurumsal alanda üretim fazlası için bir dağıtım planı hazırlayabilir, bireysel alanda mutfak bütçeni ve ürün tarihlerini takip edebilirsin.</p><p>Örnek işletmeler ve örnek mutfak kayıtları kurgusaldır. Fiyat arşivi, kaynak bağlantıları verilen tarihli market fiyatlarından oluşur. Kendi verilerin bu tarayıcıda tutulur. İlanlar ve planlar üçüncü taraflara gönderilmez.</p><p><b>Geliştirici ekip:</b> Ömer Faruk Salmaşur, Ela Gürlek, Sıla Şeten, Rumet Güleker</p>');break;
  case 'how':action.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===action));$('#steps').innerHTML=steps(k==='bireysel');break;
  case 'businessTab':tab=k;clearFilters();render();break;
  case 'foodPrice':openFoodPrice(item(k));break;
