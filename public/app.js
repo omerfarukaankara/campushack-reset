@@ -139,6 +139,7 @@ const metrics=arr=>arr.map(([label,v])=>`<div class="metric"><span>${label}</spa
 function render(){
  const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p];
  app.className=page?'inner':'front';
+ app.dataset.page=p||'anasayfa';
  app.innerHTML=(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer();
  document.title=({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü'
 }
