@@ -1,0 +1,90 @@
+/* Inventory and appliance share a single date-ordered list of products. */
+.storageGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(352px,1fr);gap:22px;align-items:start;margin-bottom:36px}
+.kitchen:has(+.storageGrid){margin-bottom:22px}
+.storageGrid .panel{padding:0 clamp(18px,1.85vw,26px) 6px}
+.storageTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 0}
+.storageTitle span{display:inline-flex;gap:6px;align-items:center;color:var(--muted);font-size:.86rem}
+.storageGrid .dataRow{gap:12px;padding:16px 0}
+.storageGrid .dataRow p{font-size:.85rem}
+.storageGrid .time{width:27%;min-width:134px}
+.storageGrid .actions{min-width:0;gap:13px}
+.storageGrid .foodname{min-width:0}
+.storageGrid .priceLink{white-space:nowrap}
+.storageGrid .status{font-size:.81rem}
+.storageGrid .fridgePanel{padding-bottom:18px;background:linear-gradient(153deg,#f3f9f0,#e7f3ec 55%,#deeee3);border-color:#d5e7da}
+.fridgePanel .storageTitle>span{background:#ffffffb0;border:1px solid #d9e6d8;border-radius:30px;padding:4px 12px;color:#29573b;font-weight:bold}
+.cooler{
+ position:relative;width:min(100%,398px);margin:0 auto 23px;
+ padding:0 13px 14px;border-radius:28px 28px 19px 19px;
+ background:linear-gradient(90deg,#b6c8c5,#e9f1ed 1.5%,white 4%,#f9fbfa 58%,#e9eeef 97%,#a2b8b3);
+ border:1px solid #9eb5b2;
+ box-shadow:0 4px 0 #98aea8,0 15px 15px -9px #26423b59,inset 0 3px 2px white,inset 0 -2px 4px #a4b8b3
+}
+.cooler:before,.cooler:after{content:"";position:absolute;bottom:-10px;width:11%;height:6px;background:linear-gradient(90deg,#46665c,#78908a,#45625a);border-radius:0 0 6px 6px}
+.cooler:before{left:9%}.cooler:after{right:9%}
+.coolerTrim{height:31px;display:flex;align-items:center;gap:18px;justify-content:center}
+.coolerTrim i{height:7px;width:27px;background:repeating-linear-gradient(90deg,#899e99 0 2px,transparent 2px 5px);opacity:.72}
+.coolerTrim span{height:9px;width:28%;border-radius:9px;background:white;box-shadow:0 -1px 3px #163f3842,0 1px 6px white}
+.coolerInside{overflow:hidden;border-radius:14px 14px 10px 10px;border:2px solid #adc2be;background:linear-gradient(90deg,#cbdfdc,#f6fcfa 10%,#fbfefd 48%,#f8fdfa 90%,#c9deda);box-shadow:inset 0 6px 12px #72968f59}
+.glassShelf{position:relative;display:flex;gap:2%;align-items:flex-end;justify-content:center;padding:13px 3% 18px;background:linear-gradient(to bottom,#7ea59e29,transparent 26%,transparent 82%,#b0d0c86b 95%,#eafaf6);min-height:100px}
+.glassShelf:after{content:"";position:absolute;inset:auto 0 0;height:9px;border:1px solid #9dbbb6;border-radius:3px;background:linear-gradient(#faffff 10%,#d9eeeb 44%,#accac6 49%,#e5f0ed 98%);box-shadow:0 4px 5px #537e762b;z-index:1}
+.crisper{height:42px;background:linear-gradient(180deg,#91b2af50,transparent 32%,#d6ebe6a8 80%,#afc9c5b8),linear-gradient(100deg,#bdd7d254 16%,#ffffffba 28%,#ffffff70 38%,#bbd5d266 44%);border:1px solid #9ebcb8;border-radius:3px 3px 7px 7px;margin:2px 3px 3px;box-shadow:inset 0 0 0 2px #ffffffa6}
+.crisper:before{content:"";display:block;margin:6px auto;width:29%;height:8px;border-radius:0 0 9px 9px;background:linear-gradient(#91b0ac,#d4e5e0);box-shadow:0 1px 0 white}
+.red{--dateTint:#ffe1e0;--dateText:#9f282b;--dateDot:#df4546;--aura:#ffd3d2}
+.amber{--dateTint:#ffe7c0;--dateText:#874600;--dateDot:#e88a11;--aura:#ffe1ab}
+.green{--dateTint:#d7f3df;--dateText:#11603c;--dateDot:#21935a;--aura:#bbebd0}
+.foodrow .status,.foodDetail .status,.dateChip{background:var(--dateTint);color:var(--dateText)}
+.shelfItem{display:flex;flex-direction:column;flex:0 1 32%;min-width:0;align-items:center;padding:4px 0 2px;border-radius:13px;line-height:1.25;background:radial-gradient(ellipse 64% 53% at 50% 40%,var(--aura) 4%,transparent 82%);color:var(--ink)}
+.shelfItem:hover,.shelfItem:focus-visible{background-color:#fff9;box-shadow:0 3px 8px #153b2b18;transform:translateY(-3px)}
+.shelfItem b{display:block;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.84rem;margin:4px 0}
+.foodPhoto{display:block;width:100%;aspect-ratio:1;background-image:url("assets/yiyecekler.png");background-size:500% 500%;background-repeat:no-repeat}
+.shelfItem .foodPhoto{width:min(90%,84px)}
+.dateChip{display:inline-flex;justify-content:center;align-items:center;font-size:.74rem;line-height:1.4;font-weight:bold;white-space:nowrap;border-radius:20px;padding:3px 8px}
+.dateKey{display:flex;align-items:center;justify-content:center;gap:7px 16px;flex-wrap:wrap;font-size:.81rem}
+.dateKey span{background:none;color:#294539;display:inline-flex;gap:6px;align-items:center}
+.dateKey span:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dateDot)}
+.fridgePanel .fridgeHelp{text-align:center;font-size:.81rem;margin:8px 0 0;color:#4a675a}
+.foodChoice{position:relative;min-width:0}
+.foodChoice select{padding-left:49px;text-overflow:ellipsis}
+#foodSample{position:absolute;pointer-events:none;width:34px;left:9px;bottom:7px}
+.foodDetail{display:flex;justify-content:center;align-items:center;gap:22px;padding:12px 8px;border-radius:16px;background:linear-gradient(100deg,#f6faf7,var(--dateTint));margin:0 0 18px}
+.foodDetail p{margin-top:6px;font-size:.9rem}
+.foodDetail .foodPhoto{width:min(105px,31%)}
+.fridgeActions .text{margin-right:auto}
+@media(min-width:901px) and (max-width:1120px){
+ .storageGrid{grid-template-columns:minmax(0,1fr) 344px;gap:14px}
+ .storageGrid .panel{padding-inline:16px}
+ .storageGrid .dataRow{display:grid;grid-template-columns:1fr auto;gap:9px}
+ .storageGrid .time{width:auto;min-width:0;text-align:right}
+ .storageGrid .actions{grid-column:1/-1;justify-content:flex-start}
+ .storageGrid .small{margin-left:auto}
+}
+@media(max-width:900px){
+ .storageGrid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .storageGrid .fridgePanel{grid-row:1}
+ .shelfItem .foodPhoto{width:min(86%,72px)}
+ .glassShelf{padding-block:10px 16px}
+ .storageGrid .time{width:auto;min-width:0}
+}
+@media(max-width:740px){
+ .storageGrid .dataRow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+ .storageGrid .actions{grid-column:1/-1;justify-content:flex-start}
+ .storageGrid .time{text-align:right}
+ .storageGrid .dataRow p{font-size:.8rem}
+ .storageGrid .storageTitle{padding:17px 0}
+ .storageGrid .fridgePanel{padding-inline:14px}
+ .storageGrid .inventory{padding-inline:15px}
+ .foodChoice select{padding-left:37px;font-size:.85rem;min-height:46px}
+ #foodSample{width:27px;bottom:10px;left:6px}
+ .fridgeActions{gap:11px}
+ .fridgeActions .btn{padding-inline:13px}
+}
+@media(max-width:410px){
+ .cooler{padding-inline:9px}
+ .dateKey{gap:6px 11px;font-size:.76rem}
+ .dateChip{font-size:.68rem;padding-inline:5px}
+ .shelfItem b{font-size:.77rem}
+ .storageTitle span{font-size:.78rem}
+ .glassShelf{gap:1%;padding-inline:1%}
+ .storageGrid .time{max-width:117px}
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103e32">
+<title>Döngü — Kurumda ve evde sıfır atık</title>
+<meta name="description" content="Üretim fazlasını uygun bir işletmeyle eşleştirin. Market fiyatlarını karşılaştırın, mutfak bütçenizi ve gıdalarınızın tarihlerini takip edin.">
+<link rel="icon" type="image/svg+xml" href="assets/dongu.svg?v=3">
+<link rel="preload" href="assets/vadi.webp" as="image">
+<link rel="preload" href="assets/Manrope_700Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
+<script defer src="model.js?v=6"></script>
+<script defer src="market-data.js"></script>
+<script defer src="prices.js"></script>
+<link rel="stylesheet" href="budget.css?v=5">
+<script defer src="budget.js?v=5"></script>
+<link rel="stylesheet" href="fridge.css?v=6">
+<script defer src="fridge.js?v=6"></script>
+<script defer src="app.js?v=6"></script>
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+ <defs>
+  <filter id="brandOnWhite" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
+   <feColorMatrix in="SourceGraphic" type="matrix" result="wordmark"
+    values="0 0 0 0 0.055  0 0 0 0 0.223  0 0 0 0 0.17  1.17 0 0 0 -0.105"/>
+   <feColorMatrix in="SourceGraphic" type="matrix" result="arrows"
+    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 6 -6 0 -0.29"/>
+   <feMerge><feMergeNode in="wordmark"/><feMergeNode in="arrows"/></feMerge>
+  </filter>
+ </defs>
+</svg>
+<div id="app"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<noscript>Döngü’yü kullanmak için tarayıcınızın JavaScript özelliğini açın.</noscript>
+</body>
+</html>

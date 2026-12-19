@@ -1,0 +1,26 @@
+# OpenAI/Codex çalışma dosyaları
+.openai/
+.agents/
+.codex/
+
+# Yerel bağımlılıklar ve derleme çıktıları
+node_modules/
+dist/
+build/
+
+# Gizli ortam ve yerel yapılandırma
+.env
+.env.*
+!.env.example
+
+# İşletim sistemi ve editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Loglar ve geçici çıktılar
+*.log
+coverage/
+tmp/
+temp/

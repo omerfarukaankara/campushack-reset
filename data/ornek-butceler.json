@@ -1,0 +1,348 @@
+{
+  "currency": "TRY",
+  "wageSource": "https://www.csgb.gov.tr/poco-pages/asgari-ucret",
+  "sampleCutoff": "2026-12-19",
+  "periods": [
+    {
+      "month": "2026-12",
+      "rows": [
+        {
+          "category": "Ev ve faturalar",
+          "name": "2+1 evde kira payı · 22.000 TL ÷ 2",
+          "cost": 1100000,
+          "flex": false,
+          "date": "2026-12-01"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Elektrik ve su payı",
+          "cost": 38000,
+          "flex": false,
+          "date": "2026-12-02"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Doğal gaz payı",
+          "cost": 65000,
+          "flex": false,
+          "date": "2026-12-04"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Apartman aidatı payı",
+          "cost": 27500,
+          "flex": false,
+          "date": "2026-12-06"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Cep telefonu paketi",
+          "cost": 52000,
+          "flex": false,
+          "date": "2026-12-07"
+        },
+        {
+          "category": "Ulaşım",
+          "name": "Otobüs · 28 biniş × 33 TL",
+          "cost": 92400,
+          "flex": false,
+          "date": "2026-12-18"
+        },
+        {
+          "category": "Dışarıda yemek",
+          "name": "İş günlerinde öğle yemeği · 9 × 205 TL",
+          "cost": 184500,
+          "flex": true,
+          "date": "2026-12-18"
+        },
+        {
+          "category": "Dışarıda yemek",
+          "name": "Dürüm ve ayran · 2 sipariş × 235 TL",
+          "cost": 47000,
+          "flex": true,
+          "date": "2026-12-15"
+        },
+        {
+          "category": "Sosyal yaşam",
+          "name": "Gençlik Kafe · 3 kahve ve 4 çay",
+          "cost": 13000,
+          "flex": true,
+          "date": "2026-12-17"
+        },
+        {
+          "category": "Sosyal yaşam",
+          "name": "Sinema bileti ve atıştırmalık",
+          "cost": 48000,
+          "flex": true,
+          "date": "2026-12-12"
+        },
+        {
+          "category": "Eğitim",
+          "name": "Kitap ve kırtasiye",
+          "cost": 31000,
+          "flex": false,
+          "date": "2026-12-03"
+        },
+        {
+          "category": "Market",
+          "name": "Semt pazarı · meyve ve sebze",
+          "cost": 67000,
+          "flex": false,
+          "date": "2026-12-05"
+        },
+        {
+          "category": "Market",
+          "name": "Kahvaltılık, bakliyat ve çay",
+          "cost": 93500,
+          "flex": false,
+          "date": "2026-12-08"
+        },
+        {
+          "category": "Market",
+          "name": "Et, tavuk ve dondurulmuş gıda",
+          "cost": 128000,
+          "flex": false,
+          "date": "2026-12-11"
+        },
+        {
+          "category": "Market",
+          "name": "Temizlik ve kişisel bakım",
+          "cost": 54000,
+          "flex": false,
+          "date": "2026-12-16"
+        },
+        {
+          "category": "Market",
+          "name": "Fırın · 12 ekmek × 20 TL",
+          "cost": 24000,
+          "flex": false,
+          "date": "2026-12-18"
+        },
+        {
+          "category": "Market",
+          "name": "Domates · 1 kg · Migros",
+          "cost": 7500,
+          "flex": false,
+          "date": "2026-12-19"
+        },
+        {
+          "category": "Market",
+          "name": "Sütaş Yoğurt · 1 kg · CarrefourSA",
+          "cost": 9495,
+          "flex": false,
+          "date": "2026-12-19"
+        },
+        {
+          "category": "Market",
+          "name": "Golden Elma · 1 kg · Tarım Kredi",
+          "cost": 5900,
+          "flex": false,
+          "date": "2026-12-19"
+        },
+        {
+          "category": "Market",
+          "name": "Filiz Burgu Makarna · 500 g · BİM",
+          "cost": 2975,
+          "flex": false,
+          "date": "2026-12-19"
+        },
+        {
+          "category": "Market",
+          "name": "Tat Baldo Pirinç · 1 kg · A101",
+          "cost": 10950,
+          "flex": false,
+          "date": "2026-12-19"
+        }
+      ],
+      "plan": {
+        "income": 28075.5,
+        "pending": 4243,
+        "goal": 2000,
+        "priority": "Eğitim"
+      }
+    },
+    {
+      "month": "2026-11",
+      "rows": [
+        {
+          "category": "Ev ve faturalar",
+          "name": "2+1 evde kira payı · 22.000 TL ÷ 2",
+          "cost": 1100000,
+          "flex": false,
+          "date": "2026-11-01"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Elektrik ve su payı",
+          "cost": 38000,
+          "flex": false,
+          "date": "2026-11-02"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Doğal gaz payı",
+          "cost": 49000,
+          "flex": false,
+          "date": "2026-11-04"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Apartman aidatı payı",
+          "cost": 27500,
+          "flex": false,
+          "date": "2026-11-06"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "Cep telefonu paketi",
+          "cost": 52000,
+          "flex": false,
+          "date": "2026-11-07"
+        },
+        {
+          "category": "Ulaşım",
+          "name": "Otobüs · 42 biniş × 33 TL",
+          "cost": 138600,
+          "flex": false,
+          "date": "2026-11-30"
+        },
+        {
+          "category": "Dışarıda yemek",
+          "name": "İş günlerinde öğle yemeği · 17 × 205 TL",
+          "cost": 348500,
+          "flex": true,
+          "date": "2026-11-27"
+        },
+        {
+          "category": "Dışarıda yemek",
+          "name": "Dürüm ve ayran · 4 sipariş × 235 TL",
+          "cost": 94000,
+          "flex": true,
+          "date": "2026-11-24"
+        },
+        {
+          "category": "Sosyal yaşam",
+          "name": "Arkadaşlarla kafede buluşma · 4 × 180 TL",
+          "cost": 72000,
+          "flex": true,
+          "date": "2026-11-23"
+        },
+        {
+          "category": "Sosyal yaşam",
+          "name": "Sinema bileti ve atıştırmalık",
+          "cost": 65000,
+          "flex": true,
+          "date": "2026-11-12"
+        },
+        {
+          "category": "Eğitim",
+          "name": "Kitap ve kırtasiye",
+          "cost": 44000,
+          "flex": false,
+          "date": "2026-11-03"
+        },
+        {
+          "category": "Market",
+          "name": "Semt pazarı · meyve ve sebze",
+          "cost": 144000,
+          "flex": false,
+          "date": "2026-11-05"
+        },
+        {
+          "category": "Market",
+          "name": "Kahvaltılık, bakliyat ve çay",
+          "cost": 136000,
+          "flex": false,
+          "date": "2026-11-08"
+        },
+        {
+          "category": "Market",
+          "name": "Et, tavuk ve dondurulmuş gıda",
+          "cost": 179000,
+          "flex": false,
+          "date": "2026-11-11"
+        },
+        {
+          "category": "Market",
+          "name": "Temizlik ve kişisel bakım",
+          "cost": 69500,
+          "flex": false,
+          "date": "2026-11-16"
+        },
+        {
+          "category": "Market",
+          "name": "Fırın · 18 ekmek × 20 TL",
+          "cost": 36000,
+          "flex": false,
+          "date": "2026-11-29"
+        },
+        {
+          "category": "Market",
+          "name": "Sütaş Yoğurt · 1 kg · Migros",
+          "cost": 9950,
+          "flex": false,
+          "date": "2026-11-03"
+        },
+        {
+          "category": "Market",
+          "name": "Filiz Burgu Makarna · 500 g · BİM",
+          "cost": 2750,
+          "flex": false,
+          "date": "2026-11-03"
+        },
+        {
+          "category": "Market",
+          "name": "Tat Baldo Pirinç · 1 kg · A101",
+          "cost": 10950,
+          "flex": false,
+          "date": "2026-11-03"
+        },
+        {
+          "category": "Ev ve faturalar",
+          "name": "İnternet payı",
+          "cost": 34000,
+          "flex": false,
+          "date": "2026-11-21"
+        },
+        {
+          "category": "Giyim",
+          "name": "Kışlık mont",
+          "cost": 270000,
+          "flex": false,
+          "date": "2026-11-19"
+        },
+        {
+          "category": "Diğer",
+          "name": "Telefon ekranı onarımı",
+          "cost": 125000,
+          "flex": false,
+          "date": "2026-11-26"
+        }
+      ],
+      "plan": {
+        "income": 28075.5,
+        "pending": 0,
+        "goal": 1000,
+        "priority": "Eğitim"
+      }
+    }
+  ],
+  "sampleDue": [
+    [
+      "16 otobüs yolculuğu",
+      528
+    ],
+    [
+      "Market ve pazar",
+      2350
+    ],
+    [
+      "5 öğle yemeği",
+      1025
+    ],
+    [
+      "İnternet payı",
+      340
+    ]
+  ]
+}

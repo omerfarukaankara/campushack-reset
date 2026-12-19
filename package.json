@@ -1,0 +1,11 @@
+{
+  "name": "dongu-sifir-atik-mcb-31",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Döngü — Sıfır Atık ve İklim Uygulaması",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "listings": [
+    {
+      "id": "37cfa9f3-0c78-4153-9830-6bf970b3bf9e",
+      "kind": "Satış",
+      "type": "Pamuklu kumaş",
+      "company": "Ege Dokuma",
+      "city": "Manisa",
+      "kg": 2000,
+      "price": 8,
+      "note": "Boyasız, temiz kesim parçaları. Çuvallı teslim.",
+      "demo": true
+    },
+    {
+      "id": "3e68b58e-5095-4044-b585-3a15472dc667",
+      "kind": "Talep",
+      "type": "Oluklu mukavva",
+      "company": "Kıyı Ambalaj",
+      "city": "İzmir",
+      "kg": 750,
+      "price": 4.5,
+      "note": "Temiz, kuru ve bantsız levhalar aranıyor.",
+      "demo": true
+    },
+    {
+      "id": "e2ad5fd5-6d69-4115-926e-8c879e06c9d6",
+      "kind": "Satış",
+      "type": "İşlenmemiş masif ahşap",
+      "company": "Gediz Mobilya",
+      "city": "Manisa",
+      "kg": 480,
+      "price": 6,
+      "note": "Verniksiz kayın parçaları, farklı ölçülerde.",
+      "demo": true
+    },
+    {
+      "id": "a97624bc-ff30-40a8-b27d-1c16cbfc5bbe",
+      "kind": "Talep",
+      "type": "Pamuklu kumaş",
+      "company": "Yeniden Çanta",
+      "city": "Manisa",
+      "kg": 850,
+      "price": 10,
+      "note": "En az 20 × 30 cm pamuklu kumaş aranıyor.",
+      "demo": true
+    },
+    {
+      "id": "65cf7c22-e199-4fca-b6a5-ac8a2b38685a",
+      "kind": "Satış",
+      "type": "Oluklu mukavva",
+      "company": "Spil Lojistik",
+      "city": "Manisa",
+      "kg": 650,
+      "price": 3.5,
+      "note": "Kuru ve temiz, palet üzerinde teslime hazır.",
+      "demo": true
+    },
+    {
+      "id": "d5ebacac-a44c-4d72-85ed-8e60d837e187",
+      "kind": "Talep",
+      "type": "İşlenmemiş masif ahşap",
+      "company": "Usta Atölye",
+      "city": "İzmir",
+      "kg": 340,
+      "price": 7,
+      "note": "Küçük mobilya aksesuarları için ahşap aranıyor.",
+      "demo": true
+    },
+    {
+      "id": "8a4d65dc-4f88-4d1a-9624-9d0ffee9f90d",
+      "kind": "Talep",
+      "type": "Pamuklu kumaş",
+      "company": "Kıyı Tasarım",
+      "city": "İzmir",
+      "kg": 1450,
+      "price": 9,
+      "note": "Doğal renkli dokuma parçaları aranıyor.",
+      "demo": true
+    },
+    {
+      "id": "25eac49e-9e2a-40bc-8003-a74d9d08f696",
+      "kind": "Satış",
+      "type": "Alüminyum",
+      "company": "Ufuk Metal",
+      "city": "İzmir",
+      "kg": 820,
+      "price": 48,
+      "note": "Alaşım bilgisi numune ile doğrulanmalıdır.",
+      "demo": true
+    },
+    {
+      "id": "e4942f2c-3238-4a17-8dcb-1b043094e310",
+      "kind": "Talep",
+      "type": "Alüminyum",
+      "company": "Kuzey Metal",
+      "city": "İzmir",
+      "kg": 700,
+      "price": 51,
+      "note": "Temiz profil kesim artıkları aranıyor.",
+      "demo": true
+    },
+    {
+      "id": "554c85de-f96d-4e75-82e4-8b60087970fc",
+      "kind": "Satış",
+      "type": "PET",
+      "company": "Ege Polimer",
+      "city": "Manisa",
+      "kg": 510,
+      "price": 12,
+      "note": "Şeffaf, ayrıştırılmış üretim fazlası.",
+      "demo": true
+    },
+    {
+      "id": "688a5126-2361-4612-b005-064cdb5c6fbc",
+      "kind": "Talep",
+      "type": "Renksiz cam",
+      "company": "Batı Cam",
+      "city": "Manisa",
+      "kg": 420,
+      "price": 3,
+      "note": "Ayrıştırılmış renksiz cam aranıyor.",
+      "demo": true
+    },
+    {
+      "id": "a34827ac-2e59-4348-8f29-2b5b4a9422da",
+      "kind": "Talep",
+      "type": "PET",
+      "company": "İz Ambalaj",
+      "city": "İzmir",
+      "kg": 600,
+      "price": 13,
+      "note": "Renksiz PET için numune talep ediyoruz.",
+      "demo": true
+    }
+  ],
+  "plans": [],
+  "budget": 3500,
+  "items": [
+    {
+      "id": "7e852495-8f43-4b4e-b536-dc0f004c92ca",
+      "name": "Yoğurt",
+      "qty": 1,
+      "unit": "kg",
+      "price": 89,
+      "date": "2026-12-20",
+      "label": "STT",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    },
+    {
+      "id": "28757c73-0cca-46cd-acbd-be6f797bcb57",
+      "name": "Domates",
+      "qty": 750,
+      "unit": "g",
+      "price": 49,
+      "date": "2026-12-21",
+      "label": "Tahmini",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    },
+    {
+      "id": "f99f452c-aa6a-4e5f-96f0-bed731b6a577",
+      "name": "Ispanak",
+      "qty": 1,
+      "unit": "demet",
+      "price": 45,
+      "date": "2026-12-21",
+      "label": "Tahmini",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    },
+    {
+      "id": "179a05dd-76b4-43f7-9e31-7d4e226f49f0",
+      "name": "Yumurta",
+      "qty": 6,
+      "unit": "adet",
+      "price": 65,
+      "date": "2026-12-25",
+      "label": "TETT",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    },
+    {
+      "id": "a2435be4-cb29-4a37-a04e-8be50603a55d",
+      "name": "Pirinç",
+      "qty": 1,
+      "unit": "kg",
+      "price": 105,
+      "date": "2027-04-03",
+      "label": "TETT",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    },
+    {
+      "id": "1f333a74-6754-4805-9e6a-d956f72cc2fb",
+      "name": "Makarna",
+      "qty": 500,
+      "unit": "g",
+      "price": 39,
+      "date": "2027-05-23",
+      "label": "TETT",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    },
+    {
+      "id": "0a376d50-a09b-450b-ae3a-e49e96caec47",
+      "name": "Elma",
+      "qty": 1,
+      "unit": "kg",
+      "price": 65,
+      "date": "2026-12-24",
+      "label": "Tahmini",
+      "bought": "2026-12-19",
+      "status": "active",
+      "demo": true
+    }
+  ],
+  "prices": [],
+  "monthPlans": {},
+  "expenses": []
+}
