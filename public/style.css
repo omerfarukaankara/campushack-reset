@@ -131,6 +131,10 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .red{background:#ffe5dd;color:#933b21}
 .listing h3{margin:22px 0 5px;font-size:1.32rem}
 .listing p{margin-bottom:19px}
+.listingProduct{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 5px}
+.listingProduct h3{margin:0 0 5px}
+.listingProduct p{margin-bottom:8px}
+.listingPhoto{width:68px;height:68px;flex:0 0 68px;object-fit:cover;border-radius:15px;background:#eef3eb}
 .quant{margin-top:auto;flex-wrap:wrap}
 .quant strong{font-size:1.2rem}
 .cardbottom{margin-top:18px;border-top:1px solid var(--line);padding-top:17px;gap:8px;flex-wrap:wrap}
