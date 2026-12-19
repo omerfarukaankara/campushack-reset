@@ -101,13 +101,13 @@ const listing=i=>state.listings.find(x=>x.id===i);
 const tabs=(items,v,action)=>`<div class="tabs">${items.map(([key,name])=>act(action,name,key===v?'on':'','',key)).join('')}</div>`;
 function business(){
  const s=stats(state);return intro("Kurumsal","Malzeme pazarı","Üretim fazlasını yeni bir ham madde kaynağına dönüştürün.",act('newListing','İlan oluştur','btn','add'))+
- note()+`<div class="stats">${stat('Satışa açık',n(sum(state.listings.filter(l=>l.kind==='Satış'),l=>available(state,l)))+' kg','box')}${stat('Açık talep',n(sum(state.listings.filter(l=>l.kind==='Talep'),l=>available(state,l)))+' kg','factory')}${stat('Planlanan eşleşme',n(s.allocated)+' kg','layers')}</div>
+ note()+`<div class="trustLegend" aria-label="Güven puanı renkleri"><b>Güven puanı</b><span class="high">90–98 yüksek</span><span class="medium">75–89 orta</span><span class="low">35–74 başlangıç</span></div><div class="stats">${stat('Satışa açık',n(sum(state.listings.filter(l=>l.kind==='Satış'),l=>available(state,l)))+' kg','box')}${stat('Açık talep',n(sum(state.listings.filter(l=>l.kind==='Talep'),l=>available(state,l)))+' kg','factory')}${stat('Planlanan eşleşme',n(s.allocated)+' kg','layers')}</div>
  ${tabs([['market','Tüm ilanlar'],['mine','İlanlarım'],['plan','Dağıtım planı ('+state.plans.length+')']],tab,'businessTab')}
  ${tab==='plan'?plans():`<div class="filters"><label class="search">${ic('search',20)}<input type="search" id="query" placeholder="Malzeme, şehir veya işletme ara" aria-label="İlan ara" value="${safe(query)}"></label><select id="typefilter" aria-label="Malzeme grubu">${opts(['Tüm malzemeler',...materials],cat)}</select><select id="kind" aria-label="İlan türü">${opts(['Tümü','Satış','Talep'],kind)}</select></div><div class="marketGrid" id="marketGrid">${cards()}</div>`}`
 }
 function cards(){
  const results=state.listings.filter(l=>(tab!=='mine'||!l.demo)&&(kind==='Tümü'||l.kind===kind)&&(cat==='Tüm malzemeler'||groupOf(l.type)===cat)&&[l.company,l.city,l.type,l.note,groupOf(l.type)].join(' ').toLocaleLowerCase('tr').includes(query.trim().toLocaleLowerCase('tr')));
- return results.map(l=>`<article class="listing"><div class="row"><span class="status ${l.kind==='Talep'?'blue':''}">${l.kind}</span><span class="trustBadge">Güven ${trustProfile(l).score}/100</span><span class="meta">${l.demo?'Örnek · ':''}${safe(l.city)}</span></div><div class="listingProduct"><div><h3>${safe(l.type)}</h3><p>${safe(l.company)}</p>${contactLine(l)}</div><img class="listingPhoto" src="assets/${materialImage(l)}" alt="${safe(l.type)} ürün görseli" loading="lazy"></div><div class="quant"><strong>${n(available(state,l))} kg</strong><span>${money(l.price)}/kg ${l.kind==='Talep'?'üst sınır':''}</span></div><div class="row cardbottom">${act('detail','İlan detayı','text','',l.id)}${available(state,l)?act('match','Eşleşmeleri gör','btn light','',l.id):'<span class="meta">Planlandı</span>'}</div></article>`).join('')||empty('İlan bulunamadı','Filtreleri değiştirin veya yeni bir malzeme ilanı oluşturun.',act('newListing','İlan oluştur','btn','add'))
+ return results.map(l=>{const trust=trustProfile(l);return `<article class="listing"><div class="row"><span class="status ${l.kind==='Talep'?'blue':''}">${l.kind}</span><span class="trustBadge ${trust.tone}">Güven ${trust.score}/100</span><span class="meta">${l.demo?'Örnek · ':''}${safe(l.city)}</span></div><div class="listingProduct"><div><h3>${safe(l.type)}</h3><p>${safe(l.company)}</p>${contactLine(l)}</div><img class="listingPhoto" src="assets/${materialImage(l)}" alt="${safe(l.type)} ürün görseli" loading="lazy"></div><div class="quant"><strong>${n(available(state,l))} kg</strong><span>${money(l.price)}/kg ${l.kind==='Talep'?'üst sınır':''}</span></div><div class="row cardbottom">${act('detail','İlan detayı','text','',l.id)}${available(state,l)?act('match','Eşleşmeleri gör','btn light','',l.id):'<span class="meta">Planlandı</span>'}</div></article>`}).join('')||empty('İlan bulunamadı','Filtreleri değiştirin veya yeni bir malzeme ilanı oluşturun.',act('newListing','İlan oluştur','btn','add'))
 }
 const materialImage=l=>({Tekstil:'material-cotton.png',Karton:'material-cardboard.png',Ahşap:'material-wood.png',Metal:'material-metal.png',Plastik:'material-plastic.png',Cam:'material-glass.png'}[groupOf(l.type)]||'material-cardboard.png');
 function trustProfile(l){
@@ -115,15 +115,16 @@ function trustProfile(l){
  const checks=[
   ['İşletme ve şehir bilgisi',Boolean(l.company&&l.city)],
   ['Miktar ve fiyat bilgisi',Boolean(l.type&&Number(l.kg)>0&&Number(l.price)>=0)],
-  ['Malzeme açıklaması',String(l.note||'').trim().length>=12],
-  [l.kind==='Talep'?'Talep iletişim bilgileri':'İlan geçmişi',l.kind==='Talep'?Boolean(l.phone&&l.email):history>1]
+  ['Malzeme açıklaması',String(l.note||'').trim().length>=42],
+  ['İletişim bilgileri',Boolean(l.phone&&l.email)],
+  ['İlan geçmişi',history>1]
  ];
- const score=55+checks.filter(([,ok])=>ok).length*10;
- return {score,checks,band:score>=85?'Yüksek':score>=70?'Orta':'Başlangıç'}
+ const score=Math.min(98,35+checks.filter(([,ok])=>ok).length*13);
+ return {score,checks,band:score>=90?'Yüksek':score>=75?'Orta':'Başlangıç',tone:score>=90?'high':score>=75?'medium':'low'}
 }
 function trustPanel(l){
  const t=trustProfile(l);
- return `<section class="trustPanel"><div class="row"><div><div class="eyebrow">Müşteri güveni</div><h3>Güven puanı</h3></div><strong class="trustScore">${t.score}<small>/100</small></strong></div><div class="trustBar"><i style="width:${t.score}%"></i></div><p class="trustBand">${t.band} · İlan bilgisi sinyalleri</p><div class="trustChecks">${t.checks.map(([label,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${label}</span>`).join('')}</div><p class="hint">Bu puan prototipte bilgi tamamlığı ve ilan geçmişine göre hesaplanır. Kimlik, ödeme, teslimat veya işletme doğrulaması yerine geçmez.</p></section>`
+ return `<section class="trustPanel ${t.tone}"><div class="row"><div><div class="eyebrow">Müşteri güveni</div><h3>Güven puanı</h3></div><strong class="trustScore">${t.score}<small>/100</small></strong></div><div class="trustBar"><i style="width:${t.score}%"></i></div><p class="trustBand">${t.band} · İlan bilgisi sinyalleri</p><div class="trustChecks">${t.checks.map(([label,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${label}</span>`).join('')}</div><p class="hint">Bu puan prototipte bilgi tamamlığı ve ilan geçmişine göre hesaplanır. Kimlik, ödeme, teslimat veya işletme doğrulaması yerine geçmez.</p></section>`
 }
 function plans(){
  if(!state.plans.length)return empty('Dağıtım planı boş','Bir ilanda “Eşleşmeleri gör” seçeneğini kullanarak dağıtım planı hazırlayın.',act('businessTab','İlanları incele','btn','','market'));

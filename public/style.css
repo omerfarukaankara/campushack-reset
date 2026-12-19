@@ -189,6 +189,9 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .amber{background:#fff0d6;color:#84470d}
 .red{background:#ffe5dd;color:#933b21}
 .trustBadge{background:#eef6e9;color:#246548;border:1px solid #d7e9d0;border-radius:20px;display:inline-flex;align-items:center;font-size:.76rem;font-weight:800;padding:5px 9px;white-space:nowrap}
+.trustBadge.high,.trustLegend .high{background:#e0f3e1;color:#176243;border-color:#c6e6c7}
+.trustBadge.medium,.trustLegend .medium{background:#fff0d3;color:#865414;border-color:#f2dbac}
+.trustBadge.low,.trustLegend .low{background:#ffe4dc;color:#9a402d;border-color:#f2c7bb}
 .listing h3{margin:22px 0 5px;font-size:1.32rem}
 .listing p{margin-bottom:19px}
 .listingProduct{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 5px}
@@ -245,6 +248,7 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .panel>p,.modTitle,dialog>p{margin-bottom:19px}
 .panel>h3,.panel>.row{margin-bottom:10px}
 .trustPanel{margin:22px 0;padding:19px;border:1px solid #d7e8d3;border-radius:17px;background:#f3f8ef}
+.trustPanel.medium{background:#fff9ee;border-color:#f1ddbb}.trustPanel.low{background:#fff4f0;border-color:#f0cfc5}
 .trustPanel .eyebrow{font-size:.68rem;letter-spacing:.1em}
 .trustPanel h3{margin-top:3px;font-size:1.1rem}
 .trustScore{color:#176243;font-size:2rem;letter-spacing:-.05em;line-height:1}
@@ -255,6 +259,9 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .trustChecks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 .trustChecks span{padding:8px 9px;border-radius:9px;background:#e8efe5;color:#78897e;font-size:.76rem}
 .trustChecks span.ok{background:#e1f1df;color:#236448;font-weight:700}
+.trustLegend{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:14px 0 2px;color:var(--muted);font-size:.76rem}
+.trustLegend b{margin-right:3px;color:var(--ink)}
+.trustLegend span{border:1px solid transparent;border-radius:999px;padding:5px 9px;font-weight:800}
 dialog{border:0;border-radius:24px;color:var(--ink);padding:30px;width:min(540px,94vw);max-width:94vw;max-height:calc(91dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));box-shadow:0 20px 100px #041c1644}
 dialog::backdrop{background:#0c2a2080;backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
