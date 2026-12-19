@@ -41,10 +41,10 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .hamb{display:none}
 .hero{padding-top:env(safe-area-inset-top);background:linear-gradient(90deg,rgba(3,27,19,.74) 0%,rgba(4,31,21,.54) 31%,rgba(8,38,18,.12) 62%,transparent 85%),linear-gradient(180deg,rgba(5,24,18,.46),transparent 35%,transparent 80%,rgba(6,33,16,.22)),url(assets/vadi.webp) center 45%/cover no-repeat;background-color:#254b2c;color:white}
 .inner{background-color:#f7f9f5;background-attachment:fixed;background-position:center;background-size:cover}
-.inner[data-page="kurumsal"]{background-image:linear-gradient(180deg,#f7f9f5f4,#f7f9f5f8),url(assets/kurumsal-wallpaper.png)}
-.inner[data-page="bireysel"]{background-image:linear-gradient(180deg,#f7f9f5f4,#f7f9f5f8),url(assets/pazar.webp)}
-.inner[data-page="etki"]{background-image:linear-gradient(180deg,#f7f9f5f4,#f7f9f5f8),url(assets/vadi.webp)}
-.inner[data-page="engelsiz"]{background-image:linear-gradient(180deg,#f7f9f5ef,#f7f9f5f5),url(assets/engelsiz-wallpaper.png)}
+.inner[data-page="kurumsal"]{background-image:linear-gradient(180deg,#f7f9f5d9,#f7f9f5e8),url(assets/kurumsal-wallpaper.png)}
+.inner[data-page="bireysel"]{background-image:linear-gradient(180deg,#f7f9f5d9,#f7f9f5e8),url(assets/pazar.webp)}
+.inner[data-page="etki"]{background-image:linear-gradient(180deg,#f7f9f5d9,#f7f9f5e8),url(assets/vadi.webp)}
+.inner[data-page="engelsiz"]{background-image:linear-gradient(180deg,#f7f9f5c9,#f7f9f5dc),url(assets/engelsiz-wallpaper.png)}
 .hero .top{border-bottom:1px solid #ffffff36}
 .heroText{padding-top:clamp(50px,4.5vw,78px);padding-bottom:clamp(124px,9.5vw,160px)}
 .eyebrow{color:#246449;font-size:.8rem;font-weight:700;letter-spacing:.155em;display:flex;gap:11px;text-transform:uppercase}
