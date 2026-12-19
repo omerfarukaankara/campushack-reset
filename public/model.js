@@ -16,20 +16,30 @@ const sum=(xs,fn)=>xs.reduce((acc,v)=>acc+fn(v),0);
 const totalKg=xs=>sum(xs,x=>x.kg);
 function seed(){
  const arr=[
- ['Satış','Pamuklu kumaş','Ege Dokuma','Manisa',2000,8,'Boyasız, temiz kesim parçaları. Çuvallı teslim.'],
- ['Talep','Oluklu mukavva','Kıyı Ambalaj','İzmir',750,4.5,'Temiz, kuru ve bantsız levhalar aranıyor.'],
- ['Satış','İşlenmemiş masif ahşap','Gediz Mobilya','Manisa',480,6,'Verniksiz kayın parçaları, farklı ölçülerde.'],
- ['Talep','Pamuklu kumaş','Yeniden Çanta','Manisa',850,10,'En az 20 × 30 cm pamuklu kumaş aranıyor.'],
- ['Satış','Oluklu mukavva','Spil Lojistik','Manisa',650,3.5,'Kuru ve temiz, palet üzerinde teslime hazır.'],
- ['Talep','İşlenmemiş masif ahşap','Usta Atölye','İzmir',340,7,'Küçük mobilya aksesuarları için ahşap aranıyor.'],
- ['Talep','Pamuklu kumaş','Kıyı Tasarım','İzmir',1450,9,'Doğal renkli dokuma parçaları aranıyor.'],
- ['Satış','Alüminyum','Ufuk Metal','İzmir',820,48,'Alaşım bilgisi numune ile doğrulanmalıdır.'],
- ['Talep','Alüminyum','Kuzey Metal','İzmir',700,51,'Temiz profil kesim artıkları aranıyor.'],
- ['Satış','PET','Ege Polimer','Manisa',510,12,'Şeffaf, ayrıştırılmış üretim fazlası.'],
- ['Talep','Renksiz cam','Batı Cam','Manisa',420,3,'Ayrıştırılmış renksiz cam aranıyor.'],
- ['Talep','PET','İz Ambalaj','İzmir',600,13,'Renksiz PET için numune talep ediyoruz.']
+ ['Satış','Pamuklu kumaş','Mandaş Tekstil','Manisa',2000,8,'Pamuklu tekstil ürünleri ve ev tekstili.'],
+ ['Talep','Oluklu mukavva','Ayhan Ambalaj','Manisa',750,4.5,'Temiz, kuru ve bantsız levhalar aranıyor.'],
+ ['Satış','İşlenmemiş masif ahşap','First Pack Ahşap Ambalaj','Manisa',480,6,'Ahşap ambalaj ve palet üretimi.'],
+ ['Talep','Pamuklu kumaş','Mandaş Tekstil','Manisa',850,10,'Pamuklu kumaş tedarik talebi.'],
+ ['Satış','Oluklu mukavva','Egem Ambalaj','Manisa',650,3.5,'Endüstriyel ambalaj çözümleri.'],
+ ['Talep','İşlenmemiş masif ahşap','First Pack Ahşap Ambalaj','Manisa',340,7,'Ahşap ambalaj üretimi için hammadde talebi.'],
+ ['Talep','Pamuklu kumaş','Mandaş Tekstil','Manisa',1450,9,'Pamuklu dokuma tedarik talebi.'],
+ ['Satış','Alüminyum','Triga Metal','Manisa',820,48,'Metal makina ve otomotiv sanayi üretimi.'],
+ ['Talep','Alüminyum','Triga Metal','Manisa',700,51,'Alüminyum hammadde tedarik talebi.'],
+ ['Satış','PET','Vempi Plastik','Manisa',510,12,'PET levha ve termoform üretimi.'],
+ ['Talep','Renksiz cam','Manisa Dostcam','Manisa',420,3,'Düz, çift ve endüstriyel cam tedarik talebi.'],
+ ['Talep','PET','EFS Geri Dönüşüm','Manisa',600,13,'PET geri dönüşüm hammaddesi talebi.']
  ];
- return {listings:arr.map(([kind,type,company,city,kg,price,note])=>({id:id(),kind,type,company,city,kg,price,note,demo:true})),plans:[],budget:3500,
+ const contacts={
+  'Mandaş Tekstil':['0236 237 20 32','bilgi@mandastekstil.com'],
+  'Ayhan Ambalaj':['0236 214 06 64','info@ayhanambalaj.com.tr'],
+  'First Pack Ahşap Ambalaj':['0530 255 72 45','info@firstpack.com.tr'],
+  'Egem Ambalaj':['+90 236 213 0424','info@egemambalaj.com.tr'],
+  'Triga Metal':['+90 236 214 03 29','info@trigametal.com'],
+  'Vempi Plastik':['+90 236 214 02 90','info@vempi.com'],
+  'Manisa Dostcam':['0236 233 31 14','info@manisadostcam.com'],
+  'EFS Geri Dönüşüm':['+90 236 214 04 90','info@efspet.com']
+ };
+ return {listings:arr.map(([kind,type,company,city,kg,price,note])=>({id:id(),kind,type,company,city,kg,price,note,phone:contacts[company]?.[0]||'',email:contacts[company]?.[1]||'',demo:true})),plans:[],budget:3500,
  items:[['Yoğurt',1,'kg',89,1,'STT'],['Domates',750,'g',49,2,'Tahmini'],['Ispanak',1,'demet',45,2,'Tahmini'],['Yumurta',6,'adet',65,6,'TETT'],['Pirinç',1,'kg',105,105,'TETT'],['Makarna',500,'g',39,155,'TETT'],['Elma',1,'kg',65,5,'Tahmini']].map(([name,qty,unit,price,left,label])=>({id:id(),name,qty,unit,price,date:day(left),label,bought:day(),status:'active',demo:true}))};
 }
 const groupOf=t=>materials.find(k=>types[k].includes(t));

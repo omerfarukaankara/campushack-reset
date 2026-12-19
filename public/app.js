@@ -29,6 +29,21 @@ try{state=JSON.parse(localStorage.getItem(key))}catch{localOK=false}
 if(!state)state=seed();
 // Keep existing listings and their allocation IDs when upgrading older kitchens.
 for(const l of state.listings)if(l.kind==='Arz')l.kind='Satış';
+const realDemoCompanies={
+ 'Ege Dokuma':['Mandaş Tekstil','0236 237 20 32','bilgi@mandastekstil.com'],
+ 'Kıyı Ambalaj':['Ayhan Ambalaj','0236 214 06 64','info@ayhanambalaj.com.tr'],
+ 'Gediz Mobilya':['First Pack Ahşap Ambalaj','0530 255 72 45','info@firstpack.com.tr'],
+ 'Yeniden Çanta':['Mandaş Tekstil','0236 237 20 32','bilgi@mandastekstil.com'],
+ 'Spil Lojistik':['Egem Ambalaj','+90 236 213 0424','info@egemambalaj.com.tr'],
+ 'Usta Atölye':['First Pack Ahşap Ambalaj','0530 255 72 45','info@firstpack.com.tr'],
+ 'Kıyı Tasarım':['Mandaş Tekstil','0236 237 20 32','bilgi@mandastekstil.com'],
+ 'Ufuk Metal':['Triga Metal','+90 236 214 03 29','info@trigametal.com'],
+ 'Kuzey Metal':['Triga Metal','+90 236 214 03 29','info@trigametal.com'],
+ 'Ege Polimer':['Vempi Plastik','+90 236 214 02 90','info@vempi.com'],
+ 'Batı Cam':['Manisa Dostcam','0236 233 31 14','info@manisadostcam.com'],
+ 'İz Ambalaj':['EFS Geri Dönüşüm','+90 236 214 04 90','info@efspet.com']
+};
+for(const l of state.listings)if(l.demo&&realDemoCompanies[l.company]){const [company,phone,email]=realDemoCompanies[l.company];Object.assign(l,{company,phone,email})}
 state.prices??=[];
 state.monthPlans??={};
 state.expenses??=[];
@@ -146,15 +161,16 @@ function newListing(){
   '</div>'+
   '<p class="hint">Telefon ve e-posta yalnızca talep ilanı için sorulur.</p><p class="hint">Talep için ödeyeceğiniz en yüksek birim fiyatı yazın.</p><label>Malzeme özellikleri<textarea rows="3" name="note" maxlength="360" placeholder="Ölçü, kalite, teslim şartları…"></textarea></label><p class="hint">Bu prototipte ilanlar yalnızca kendi tarayıcınızda görünür.</p>','İlanı kaydet'));
 }
+const contactLine=l=>l?.demo&&l.phone&&l.email?`<p class="contactLine">İletişim: ${safe(l.phone)} · ${safe(l.email)}</p>`:'';
 function details(l){
  popup(safe(l.type),`<p>${safe(l.company)} · ${safe(l.city)}${l.demo?' · Örnek işletme':''}</p>
- ${metrics([['İlan türü',l.kind],['Toplam miktar',n(l.kg)+' kg'],['Kalan miktar',n(available(state,l))+' kg'],[l.kind==='Satış'?'Birim fiyat':'Birim fiyat üst sınırı',money(l.price)+'/kg']])}<p>${safe(l.note)||'Ek açıklama girilmedi.'}</p><div class="submit">${!l.demo?act('removeListing','İlanı sil','danger','delete',l.id):''}${available(state,l)?act('match','Eşleşmeleri gör','btn','',l.id):'<b>Tümü planlandı</b>'}</div>`)
+ ${metrics([['İlan türü',l.kind],['Toplam miktar',n(l.kg)+' kg'],['Kalan miktar',n(available(state,l))+' kg'],[l.kind==='Satış'?'Birim fiyat':'Birim fiyat üst sınırı',money(l.price)+'/kg']])}${contactLine(l)}<p>${safe(l.note)||'Ek açıklama girilmedi.'}</p><div class="submit">${!l.demo?act('removeListing','İlanı sil','danger','delete',l.id):''}${available(state,l)?act('match','Eşleşmeleri gör','btn','',l.id):'<b>Tümü planlandı</b>'}</div>`)
 }
 function match(l){
  const rows=propose(state,l);
  const pairs=rows.map(p=>{
   const other=listing(l.kind==='Satış'?p.b:p.a);
-   return `<div class="pair"><div class="row"><b>${safe(other.company)}</b><strong>${n(p.kg)} kg</strong></div><span>${safe(other.city)} · ${sameCity(l,other)?'Aynı şehir':'Şehir dışı'} · ${money(p.price)}/kg${other.demo?' · Örnek':''}</span><p>${safe(other.note)}</p></div>`
+   return `<div class="pair"><div class="row"><b>${safe(other.company)}</b><strong>${n(p.kg)} kg</strong></div><span>${safe(other.city)} · ${sameCity(l,other)?'Aynı şehir':'Şehir dışı'} · ${money(p.price)}/kg${other.demo?' · Örnek':''}</span>${contactLine(other)}<p>${safe(other.note)}</p></div>`
  }).join('');
  popup('Önerilen dağıtım',`<p>${safe(l.company)} · ${l.kind} · ${safe(l.type)} · ${n(available(state,l))} kg</p>`+(rows.length?`<p>Tür ve fiyatı uyan ilanlar arasından önce aynı şehir, sonra avantajlı fiyat ve yüksek kapasite tercih edilir.</p>${pairs}
  ${metrics([['Eşleşen miktar',n(totalKg(rows))+' kg'],['Kalan',n(available(state,l)-totalKg(rows))+' kg'],['Satış fiyatıyla toplam',money(sum(rows,p=>p.price*p.kg))]])}
