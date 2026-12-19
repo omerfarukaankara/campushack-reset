@@ -29,3 +29,28 @@ Uygulama harici API, ortam değişkeni, API anahtarı veya sunucu veritabanı ku
 Kendi kayıtların yalnızca siteyi kullandığın tarayıcı profilinde `localStorage` içindeki `dongu-cop31-v1` anahtarında tutulur. Bu arşiv kişisel verileri içermez. Yerel adresin kayıtları yayımdaki siteden ayrıdır.
 
 Kişisel kayıtlarını ayrıca yedeklemek için kullandığın tarayıcıda yayımdaki siteyi aç. Chrome veya Edge'de F12 → Application (Uygulama) → Local Storage (Yerel depolama) altında site adresini seç. Varsa `dongu-cop31-v1` satırının **değerini** kopyalayıp `kayitlarim.json` adıyla UTF-8 kaydet. Bu dosyayı paylaşılacak proje klasörünün dışında tut.
+
+## Mobil uygulama (Android / iOS · Capacitor)
+
+`public/` dizini **Capacitor 9** ile yerel **Android** (`android/`) ve **iOS** (`ios/`) projelerine sarılmıştır (`appId: tr.dongu.app`, `appName: Döngü`). Uygulama simgeleri ve açılış ekranları `resources/` kaynağından üretilmiştir.
+
+### Web değişikliklerini mobil projelere aktarma
+
+```bash
+npm install
+npm run cap:sync
+```
+
+### Android derleme (Windows / macOS / Linux)
+
+1. **Android Studio** kur (JDK 21 birlikte gelir).
+2. `npm run cap:open:android` komutuyla `android/` klasörünü aç.
+3. Gradle senkronizasyonu tamamlandıktan sonra **Run** ile emülatörde/telefonda çalıştır veya **Build → Build App Bundle(s) / APK(s)** ile APK üret.
+
+### iOS derleme (macOS gerekir)
+
+1. macOS üzerinde **Xcode** kur.
+2. Windows'ta Developer Mode kapalıysa Swift Package Manager (SPM) sembolik bağlantıları oluşturulamadığı için macOS'ta `npm install && npx cap sync ios` çalıştır.
+3. `npm run cap:open:ios` ile Xcode'da açıp cihazda veya simülatörde derle.
+
+*(Not: Rapor indirme düğmeleri web'de `<a download>` + Blob kullanır. Mobil WebView'de yerel dosya kaydetme/paylaşma gerekiyorsa ileride `@capacitor/filesystem` ve `@capacitor/share` eklenebilir.)*
