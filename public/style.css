@@ -188,6 +188,7 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .blue{background:#e4eefc;color:#215286}
 .amber{background:#fff0d6;color:#84470d}
 .red{background:#ffe5dd;color:#933b21}
+.trustBadge{background:#eef6e9;color:#246548;border:1px solid #d7e9d0;border-radius:20px;display:inline-flex;align-items:center;font-size:.76rem;font-weight:800;padding:5px 9px;white-space:nowrap}
 .listing h3{margin:22px 0 5px;font-size:1.32rem}
 .listing p{margin-bottom:19px}
 .listingProduct{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 5px}
@@ -243,6 +244,17 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .report h2{margin:14px 0 4px}
 .panel>p,.modTitle,dialog>p{margin-bottom:19px}
 .panel>h3,.panel>.row{margin-bottom:10px}
+.trustPanel{margin:22px 0;padding:19px;border:1px solid #d7e8d3;border-radius:17px;background:#f3f8ef}
+.trustPanel .eyebrow{font-size:.68rem;letter-spacing:.1em}
+.trustPanel h3{margin-top:3px;font-size:1.1rem}
+.trustScore{color:#176243;font-size:2rem;letter-spacing:-.05em;line-height:1}
+.trustScore small{font-size:.8rem;letter-spacing:0;color:#6c8374;font-weight:600}
+.trustBar{height:9px;margin:14px 0 7px;border-radius:10px;background:#dbe8d6;overflow:hidden}
+.trustBar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e5b84d,#3a9b69)}
+.trustBand{font-size:.78rem!important;color:#28664c!important;font-weight:700;margin-bottom:12px!important}
+.trustChecks{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.trustChecks span{padding:8px 9px;border-radius:9px;background:#e8efe5;color:#78897e;font-size:.76rem}
+.trustChecks span.ok{background:#e1f1df;color:#236448;font-weight:700}
 dialog{border:0;border-radius:24px;color:var(--ink);padding:30px;width:min(540px,94vw);max-width:94vw;max-height:calc(91dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));box-shadow:0 20px 100px #041c1644}
 dialog::backdrop{background:#0c2a2080;backdrop-filter:blur(5px)}
 body:has(dialog[open]){overflow:hidden}
@@ -302,7 +314,7 @@ form .hint{margin-top:-6px}
  .heroText{padding-top:55px;padding-bottom:93px}.eyebrow{font-size:.73rem}.hero h1{font-size:clamp(2.72rem,12.3vw,3.85rem);margin:16px 0 19px}
  .heroText p{max-width:19em}.portal{padding:21px;min-height:254px}.portalCopy{width:66%}.portal h2{font-size:1.68rem}.portal p{font-size:.945rem;line-height:1.5}
  .portal img,.portal.b2c img{right:-5%;width:44%;bottom:18%}.portal .btn{font-size:.86rem;min-height:41px;padding:10px 15px}
- .actions{gap:7px}.actions .btn{font-size:.85rem;padding:10px 13px}
+ .actions{gap:7px}.actions .btn{font-size:.85rem;padding:10px 13px}.trustChecks{grid-template-columns:1fr}
  .stats{gap:10px}.stat span{align-items:flex-start;gap:6px}.stat small{font-size:.825rem}.stat:not(:first-child) span svg{display:none}
  dialog{padding:20px}.two{gap:10px}form label{font-size:.825rem}input,select,textarea{padding:10px}select{padding-right:28px;background-position:right 9px center}
  .foot span,.foot>div{font-size:.81rem}

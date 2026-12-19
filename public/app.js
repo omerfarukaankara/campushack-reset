@@ -107,9 +107,24 @@ function business(){
 }
 function cards(){
  const results=state.listings.filter(l=>(tab!=='mine'||!l.demo)&&(kind==='Tümü'||l.kind===kind)&&(cat==='Tüm malzemeler'||groupOf(l.type)===cat)&&[l.company,l.city,l.type,l.note,groupOf(l.type)].join(' ').toLocaleLowerCase('tr').includes(query.trim().toLocaleLowerCase('tr')));
- return results.map(l=>`<article class="listing"><div class="row"><span class="status ${l.kind==='Talep'?'blue':''}">${l.kind}</span><span class="meta">${l.demo?'Örnek · ':''}${safe(l.city)}</span></div><div class="listingProduct"><div><h3>${safe(l.type)}</h3><p>${safe(l.company)}</p>${contactLine(l)}</div><img class="listingPhoto" src="assets/${materialImage(l)}" alt="${safe(l.type)} ürün görseli" loading="lazy"></div><div class="quant"><strong>${n(available(state,l))} kg</strong><span>${money(l.price)}/kg ${l.kind==='Talep'?'üst sınır':''}</span></div><div class="row cardbottom">${act('detail','İlan detayı','text','',l.id)}${available(state,l)?act('match','Eşleşmeleri gör','btn light','',l.id):'<span class="meta">Planlandı</span>'}</div></article>`).join('')||empty('İlan bulunamadı','Filtreleri değiştirin veya yeni bir malzeme ilanı oluşturun.',act('newListing','İlan oluştur','btn','add'))
+ return results.map(l=>`<article class="listing"><div class="row"><span class="status ${l.kind==='Talep'?'blue':''}">${l.kind}</span><span class="trustBadge">Güven ${trustProfile(l).score}/100</span><span class="meta">${l.demo?'Örnek · ':''}${safe(l.city)}</span></div><div class="listingProduct"><div><h3>${safe(l.type)}</h3><p>${safe(l.company)}</p>${contactLine(l)}</div><img class="listingPhoto" src="assets/${materialImage(l)}" alt="${safe(l.type)} ürün görseli" loading="lazy"></div><div class="quant"><strong>${n(available(state,l))} kg</strong><span>${money(l.price)}/kg ${l.kind==='Talep'?'üst sınır':''}</span></div><div class="row cardbottom">${act('detail','İlan detayı','text','',l.id)}${available(state,l)?act('match','Eşleşmeleri gör','btn light','',l.id):'<span class="meta">Planlandı</span>'}</div></article>`).join('')||empty('İlan bulunamadı','Filtreleri değiştirin veya yeni bir malzeme ilanı oluşturun.',act('newListing','İlan oluştur','btn','add'))
 }
 const materialImage=l=>({Tekstil:'material-cotton.png',Karton:'material-cardboard.png',Ahşap:'material-wood.png',Metal:'material-metal.png',Plastik:'material-plastic.png',Cam:'material-glass.png'}[groupOf(l.type)]||'material-cardboard.png');
+function trustProfile(l){
+ const history=state.listings.filter(x=>x.company===l.company).length;
+ const checks=[
+  ['İşletme ve şehir bilgisi',Boolean(l.company&&l.city)],
+  ['Miktar ve fiyat bilgisi',Boolean(l.type&&Number(l.kg)>0&&Number(l.price)>=0)],
+  ['Malzeme açıklaması',String(l.note||'').trim().length>=12],
+  [l.kind==='Talep'?'Talep iletişim bilgileri':'İlan geçmişi',l.kind==='Talep'?Boolean(l.phone&&l.email):history>1]
+ ];
+ const score=55+checks.filter(([,ok])=>ok).length*10;
+ return {score,checks,band:score>=85?'Yüksek':score>=70?'Orta':'Başlangıç'}
+}
+function trustPanel(l){
+ const t=trustProfile(l);
+ return `<section class="trustPanel"><div class="row"><div><div class="eyebrow">Müşteri güveni</div><h3>Güven puanı</h3></div><strong class="trustScore">${t.score}<small>/100</small></strong></div><div class="trustBar"><i style="width:${t.score}%"></i></div><p class="trustBand">${t.band} · İlan bilgisi sinyalleri</p><div class="trustChecks">${t.checks.map(([label,ok])=>`<span class="${ok?'ok':''}">${ok?'✓':'○'} ${label}</span>`).join('')}</div><p class="hint">Bu puan prototipte bilgi tamamlığı ve ilan geçmişine göre hesaplanır. Kimlik, ödeme, teslimat veya işletme doğrulaması yerine geçmez.</p></section>`
+}
 function plans(){
  if(!state.plans.length)return empty('Dağıtım planı boş','Bir ilanda “Eşleşmeleri gör” seçeneğini kullanarak dağıtım planı hazırlayın.',act('businessTab','İlanları incele','btn','','market'));
  return `<div class="panel"><div class="row"><h3>Planlanan dağılım</h3><strong>${money(stats(state).worth)}</strong></div><p>Malzeme bedeli satış fiyatına göre hesaplanır. Nakliye hariçtir. Planlar hiçbir işletmeye gönderilmez.</p>${state.plans.map(p=>`<div class="dataRow"><div><b>${safe(listing(p.a).type)} · ${n(p.kg)} kg</b><p>${safe(listing(p.a).company)} → ${safe(listing(p.b).company)}${p.demo?' · Örnek':''}</p></div><strong>${money(p.kg*p.price)}</strong>${small('cancelPlan','Plandan çıkar','delete',p.id)}</div>`).join('')}</div>`
@@ -198,7 +213,7 @@ function newListing(){
 const contactLine=l=>l?.demo&&l.phone&&l.email?`<p class="contactLine">İletişim: ${safe(l.phone)} · ${safe(l.email)}</p>`:'';
 function details(l){
  popup(safe(l.type),`<p>${safe(l.company)} · ${safe(l.city)}${l.demo?' · Örnek işletme':''}</p>
- ${metrics([['İlan türü',l.kind],['Toplam miktar',n(l.kg)+' kg'],['Kalan miktar',n(available(state,l))+' kg'],[l.kind==='Satış'?'Birim fiyat':'Birim fiyat üst sınırı',money(l.price)+'/kg']])}${contactLine(l)}<p>${safe(l.note)||'Ek açıklama girilmedi.'}</p><div class="submit">${!l.demo?act('removeListing','İlanı sil','danger','delete',l.id):''}${available(state,l)?act('match','Eşleşmeleri gör','btn','',l.id):'<b>Tümü planlandı</b>'}</div>`)
+ ${metrics([['İlan türü',l.kind],['Toplam miktar',n(l.kg)+' kg'],['Kalan miktar',n(available(state,l))+' kg'],[l.kind==='Satış'?'Birim fiyat':'Birim fiyat üst sınırı',money(l.price)+'/kg']])}${contactLine(l)}<p>${safe(l.note)||'Ek açıklama girilmedi.'}</p>${trustPanel(l)}<div class="submit">${!l.demo?act('removeListing','İlanı sil','danger','delete',l.id):''}${available(state,l)?act('match','Eşleşmeleri gör','btn','',l.id):'<b>Tümü planlandı</b>'}</div>`)
 }
 function match(l){
  const rows=propose(state,l);
