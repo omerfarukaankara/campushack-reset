@@ -1,0 +1,25 @@
+{
+  "appId": "tr.dongu.app",
+  "appName": "Döngü",
+  "webDir": "public",
+  "backgroundColor": "#0c2b23",
+  "android": {
+    "backgroundColor": "#0c2b23",
+    "allowMixedContent": false
+  },
+  "ios": {
+    "backgroundColor": "#0c2b23",
+    "contentInset": "never"
+  },
+  "plugins": {
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#0c2b23"
+    },
+    "SplashScreen": {
+      "backgroundColor": "#0c2b23",
+      "showSpinner": false,
+      "launchAutoHide": true
+    }
+  }
+}
