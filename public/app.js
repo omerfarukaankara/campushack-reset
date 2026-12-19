@@ -56,7 +56,8 @@ function save(msg){
 const path=()=>location.hash.slice(1).split('?')[0];
 function header(page){
  const t=ui(),links=[['anasayfa',t.home],['kurumsal',t.business],['bireysel',t.personal],['nasil',t.how],['engelsiz',t.accessible]];
- return `<header><div class="wrap top">${brand}<nav id="nav">${links.map(([k,v])=>`<a href="#${k}" ${page===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav><div class="right"><a class="impact" href="#etki">${ic('chart',19)}${t.impact}</a><button type="button" class="hamb" data-act="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${ic('menu',25)}</button></div></div></header>`;
+ const languageLabel=landingLang==='en'?'Language':'Dil';
+ return `<header><div class="wrap top">${brand}<nav id="nav">${links.map(([k,v])=>`<a href="#${k}" ${page===k?'aria-current="page"':''}>${v}</a>`).join('')}</nav><div class="right"><a class="impact" href="#etki">${ic('chart',19)}${t.impact}</a><div class="languageControl" role="group" aria-label="${languageLabel}"><button type="button" data-act="language" data-id="tr" class="${landingLang==='tr'?'active':''}" aria-pressed="${landingLang==='tr'}">TR</button><button type="button" data-act="language" data-id="en" class="${landingLang==='en'?'active':''}" aria-pressed="${landingLang==='en'}">EN</button></div><button type="button" class="hamb" data-act="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false">${ic('menu',25)}</button></div></div></header>`;
 }
 function footer(){const t=ui();return `<footer><div class="wrap foot">${brand}<span>CampusHack 2026 · Manisa</span><div><a href="#nasil">${t.footerHow}</a>${act('about',t.about,'text')}</div></div></footer>`}
 let landingLang=(()=>{try{return localStorage.getItem('dongu-lang')==='en'?'en':'tr'}catch{return 'tr'}})();

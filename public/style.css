@@ -36,6 +36,10 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .impact,.right,.hamb{display:flex;gap:10px}
 .impact{border:1px solid #b9cdc1;border-radius:30px;font-weight:700;font-size:.935rem;min-height:44px;padding:0 19px}
 .impact:hover,.inner .impact[aria-current]{background:var(--mint)}
+.languageControl{display:flex;align-items:center;gap:3px;padding:3px;border:1px solid #b9cdc1;border-radius:22px;background:#ffffffb8}
+.languageControl button{min-width:31px;min-height:30px;border-radius:17px;color:#526b5e;font-size:.7rem;font-weight:800}
+.languageControl button:hover,.languageControl button.active{background:var(--green);color:#fff}
+.hero .languageControl{border-color:#ffffff66;background:#13392966}.hero .languageControl button{color:#dceee0}.hero .languageControl button:hover,.hero .languageControl button.active{background:var(--lime);color:var(--green)}
 .hero .impact{border-color:#ffffffa6;background:#13392938;backdrop-filter:blur(9px)}
 .hero .impact:hover{background:#143f32a8}
 .hamb{display:none}
@@ -324,7 +328,7 @@ form .hint{margin-top:-6px}
 @media(max-width:510px){
  .wrap{width:91%}.landingNav{min-height:70px}.landingLanguage span{display:none}.landingLanguage button{min-width:38px;min-height:33px}.landingMain{padding-bottom:55px}.landingHero h1{font-size:clamp(2.8rem,13vw,4.2rem);margin-top:18px}.landingHero>p{font-size:1rem}.landingStart{width:100%;margin-top:25px}.landingPreview{min-height:225px;padding:14px}.landingOrb{inset:0 23px 50px}.landingOrb span{font-size:4.4rem}.landingPreviewCard{min-width:0;flex:1}.landingInfo article{padding:22px 20px}.landingInfo h2{font-size:1.5rem}.researchMetrics{grid-template-columns:1fr 1fr}.researchMetrics div:last-child{grid-column:1/-1}.researchTabs button{padding-inline:9px}
  .top{min-height:69px;gap:4px}.brand{gap:7px}.donguMark{width:154px;border-radius:10px}
- .impact{min-height:38px;font-size:.82rem;gap:6px;padding:0 12px}.right{gap:5px}
+ .impact{min-height:38px;font-size:.82rem;gap:6px;padding:0 12px}.right{gap:5px}.languageControl button{min-width:28px;min-height:28px;font-size:.65rem}
  .hero{background-position:center}
  .heroText{padding-top:55px;padding-bottom:93px}.eyebrow{font-size:.73rem}.hero h1{font-size:clamp(2.72rem,12.3vw,3.85rem);margin:16px 0 19px}
  .heroText p{max-width:19em}.portal{padding:21px;min-height:254px}.portalCopy{width:66%}.portal h2{font-size:1.68rem}.portal p{font-size:.945rem;line-height:1.5}
