@@ -25,7 +25,7 @@ header{position:relative;z-index:5}
 .donguMark img{position:absolute;width:153.424658%;height:auto;left:50%;top:50%;transform:translate(-49.85%,-50.8%)}
 .inner header .donguMark{background:#fff}
 .inner header .donguMark img{filter:url("#brandOnWhite")}
-.top .right,.copWrap{flex-shrink:0}
+.top .right{flex-shrink:0}
 .impact{white-space:nowrap}
 nav{display:flex;gap:clamp(22px,3.1vw,50px);position:absolute;left:50%;transform:translateX(-50%)}
 nav a{font-weight:600;font-size:.955rem;position:relative;padding:12px 0;white-space:nowrap}
@@ -219,12 +219,7 @@ form .hint{margin-top:-6px}
 @media(max-width:375px){.two{grid-template-columns:1fr}.hero h1{font-size:2.6rem}.portal img,.portal.b2c img{width:42%;bottom:25%}.impact svg{display:none}.foot span{font-size:.74rem}.portal{padding:18px}.foodrow .time{font-size:.82rem}.intro .btn{padding:10px}.filters{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
-/* Paired brand marks */
-.copWrap{border-left:1px solid #93a99d80;padding-left:12px}
-.hero .copWrap,footer .copWrap{border-color:#ffffff63}
-.copMark{position:relative;display:block;background:#fff;border-radius:50%;overflow:hidden;width:45px;height:45px}
-.copMark img{width:145%;height:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-54.2%)}
-.foot .copMark{width:37px;height:37px}
+.contactLine{font-size:.88rem}
 .pantryMenu a{display:flex;justify-content:center;gap:6px;padding:10px 2px 13px;border-bottom:3px solid transparent;color:var(--muted);font-size:.935rem;font-weight:700;white-space:nowrap}
 .pantryMenu a[aria-current],.pantryMenu a:hover{color:var(--green);border-color:#227652}
 .priceLink{color:#166848;margin-top:6px;font-size:.855rem}
@@ -292,11 +287,8 @@ form .hint{margin-top:-6px}
  .priceGrid h3{font-size:1.22rem}
  .productBar{align-items:flex-start;flex-direction:column;gap:13px;margin-top:18px}
  .productBar>div:first-child{width:100%}
- .copMark{height:39px;width:39px}
 }
 @media(max-width:530px){
- .copWrap{padding-left:7px}
- .copMark,.foot .copMark{height:35px;width:35px}
  .pantryMenu{display:grid;grid-template-columns:1fr 1fr;gap:1px 11px;border:0;margin-bottom:17px}
  .pantryMenu a{font-size:.865rem;padding:9px 1px;border-bottom:2px solid var(--line)}
  .priceGrid .row{flex-wrap:nowrap}
@@ -312,7 +304,7 @@ form .hint{margin-top:-6px}
 @media(max-width:430px){.top .impact svg{display:none}}
 @media(max-width:390px){
 
- .top .copMark{width:31px;height:31px}.right{gap:1px}.impact{padding:0 9px}
+ .right{gap:1px}.impact{padding:0 9px}
  .priceGrid .panel{padding:15px}
 }
-@media(max-width:345px){.copWrap{padding-left:5px}.hamb{width:34px}.impact{font-size:.76rem}}
+@media(max-width:345px){.hamb{width:34px}.impact{font-size:.76rem}}

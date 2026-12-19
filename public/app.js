@@ -16,7 +16,7 @@ const icons={
  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>'
 };
 const ic=(name,size=20)=>`<svg width="${size}" height="${size}" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">${icons[name]}</svg>`;
-const brand=`<a class="brand" href="#anasayfa" aria-label="Döngü · COP31 temalı proje, ana sayfa"><span class="donguMark"><img src="assets/dongu-logo.webp" width="1344" height="756" alt="Döngü — Sıfır Atık ve İklim Uygulaması" fetchpriority="high"></span><span class="copWrap"><span class="copMark"><img src="assets/cop31.webp" width="1125" height="1683" alt="COP31"></span></span></a>`;
+const brand=`<a class="brand" href="#anasayfa" aria-label="Döngü · Sıfır atık ve iklim uygulaması, ana sayfa"><span class="donguMark"><img src="assets/dongu-logo.webp" width="1344" height="756" alt="Döngü — Sıfır Atık ve İklim Uygulaması" fetchpriority="high"></span></a>`;
 const $=s=>document.querySelector(s),app=$('#app'),modal=$('#modal');
 const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:2}), money=v=>'₺'+n(v),fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('tr-TR',{day:'numeric',month:'short',year:'numeric'});
@@ -76,7 +76,7 @@ function cards(){
 }
 function plans(){
  if(!state.plans.length)return empty('Dağıtım planı boş','Bir ilanda “Eşleşmeleri gör” seçeneğini kullanarak dağıtım planı hazırlayın.',act('businessTab','İlanları incele','btn','','market'));
- return `<div class="panel"><div class="row"><h3>Planlanan dağılım</h3><strong>${money(stats(state).worth)}</strong></div><p>Malzeme bedeli satış fiyatına göre hesaplanır. Nakliye hariçtir. Planlar hiçbir işletmeye gönderilmez.</p>${state.plans.map(p=>`<div class="dataRow"><div><b>${safe(listing(p.a).type)} · ${n(p.kg)} kg</b><p>${safe(listing(p.a).company)} → ${safe(listing(p.b).company)}${p.demo?' · Örnek':''}</p></div><strong>${money(p.kg*p.price)}</strong>${small('cancelPlan','Plandan çıkar','delete',p.id)}</div>`).join('')}</div>`
+ return `<div class="panel"><div class="row"><h3>Planlanan dağılım</h3><strong>${money(stats(state).worth)}</strong></div><p>Malzeme bedeli satış fiyatına göre hesaplanır. Nakliye hariçtir. Planlar hiçbir işletmeye gönderilmez.</p>${state.plans.map(p=>`<div class="dataRow"><div><b>${safe(listing(p.a).type)} · ${n(p.kg)} kg</b><p>${safe(listing(p.a).company)} → ${safe(listing(p.b).company)}${p.demo?' · Örnek':''}</p>${p.phone||p.email?`<p class="contactLine">İletişim: ${p.phone?safe(p.phone):''}${p.phone&&p.email?' · ':''}${p.email?safe(p.email):''}</p>`:''}</div><strong>${money(p.kg*p.price)}</strong>${small('cancelPlan','Plandan çıkar','delete',p.id)}</div>`).join('')}</div>`
 }
 const item=i=>state.items.find(x=>x.id===i);
 function pantry(){
@@ -156,6 +156,12 @@ function match(l){
  ${metrics([['Eşleşen miktar',n(totalKg(rows))+' kg'],['Kalan',n(available(state,l)-totalKg(rows))+' kg'],['Satış fiyatıyla toplam',money(sum(rows,p=>p.price*p.kg))]])}
  <p class="hint">Ön eşleşmedir. Kalite, malzeme uygunluğu ve belgeler ayrıca kontrol edilmelidir. Nakliye hariçtir. İşletmelere bildirim gönderilmez.</p><div class="submit">${act('commit','Planı kaydet','btn','check',l.id)}</div>`:empty('Uygun karşı ilan yok','Aynı türde, fiyatı uyumlu, açık kapasitesi olan farklı bir işletme bulunamadı.',act('opposite','Karşı ilan ekle','btn','',''+l.id))))
 }
+function planContact(listingId){
+ popup('Planı kaydet',form('planContactForm',
+  '<p>Planı kaydetmek ve işletmelerin iletişime geçebilmesi için telefon numarası ve e-posta adresi ekleyin.</p>'+
+  two(input('Telefon numarası','phone','type="tel" inputmode="tel" autocomplete="tel" maxlength="24"'),input('E-posta adresi','email','type="email" autocomplete="email" maxlength="160"'))+
+  '<p class="hint">Bu bilgiler yalnızca bu tarayıcıdaki plan kaydında tutulur.</p>'+`<input type="hidden" name="listingId" value="${safe(listingId)}">`,'Planı kaydet'))
+}
 function foodForm(i){
  popup(i?'Ürünü düzenle':'Ürün ekle',form('itemForm',
  `<input type="hidden" name="id" value="${i?.id||''}">`+foodNameFields(i)+
@@ -202,7 +208,7 @@ document.addEventListener('click',e=>{
  case 'detail':details(listing(k));break;
  case 'match':match(listing(k));break;
  case 'opposite':{const l=listing(k);newListing();let f=$('#listingForm').elements;f.kind.value=l.kind==='Satış'?'Talep':'Satış';f.group.value=groupOf(l.type);f.type.innerHTML=opts(types[f.group.value],l.type);f.price.value=l.price;f.city.value=l.city;f.kg.value=available(state,l);break}
- case 'commit':state.plans.push(...propose(state,listing(k)));tab='plan';save('Dağıtım planı kaydedildi.');break;
+ case 'commit':planContact(k);break;
  case 'cancelPlan':state.plans=state.plans.filter(p=>p.id!==k);save('Miktar tekrar ilanlara eklendi.');break;
  case 'removeListing':confirmAction('İlan silinsin mi?','Bu ilana bağlı planlar da kaldırılacak.','delListing',k);break;
  case 'delListing':state.listings=state.listings.filter(l=>l.id!==k);state.plans=state.plans.filter(p=>p.a!==k&&p.b!==k);save('İlan silindi.');break;
@@ -232,6 +238,11 @@ document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));for(let k in v)v[k]=v[k].trim();
  if(['expenseForm','planForm'].includes(f.getAttribute('id'))){saveFinance(f.getAttribute('id'),v);return}
  if(f.getAttribute('id')==='listingForm'){state.listings.unshift({...v,kg:+v.kg,price:+v.price,id:id()});clearFilters();tab='mine';save('İlan bu tarayıcıya kaydedildi.')}
+ if(f.getAttribute('id')==='planContactForm'){
+  const source=listing(v.listingId),rows=source?propose(state,source):[];
+  state.plans.push(...rows.map(row=>({...row,phone:v.phone,email:v.email})));
+  tab='plan';save('Dağıtım planı ve iletişim bilgileri kaydedildi.');
+ }
  if(f.getAttribute('id')==='budgetForm'){state.budget=+v.budget;save('Bütçe güncellendi.')}
  if(f.getAttribute('id')==='priceForm'){savePrice(v);return}
  if(f.getAttribute('id')==='itemForm'){
