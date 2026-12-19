@@ -78,6 +78,17 @@ nav a:hover:after,nav a[aria-current]:after{transform:scaleX(1)}
 .landingIcon{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:#d8efda;color:#17583f;font-weight:800;font-size:.82rem}
 .landingInfo h2{margin:18px 0 8px;font-size:1.75rem}
 .landingInfo p{color:var(--muted);line-height:1.6}
+.researchTabs{display:flex;gap:6px;margin:22px 0 17px;padding:4px;border-radius:13px;background:#e8f0e5;width:max-content;max-width:100%}
+.researchTabs button{border-radius:9px;padding:8px 12px;color:#507061;font-size:.78rem;font-weight:800}
+.researchTabs button:hover,.researchTabs button.active{background:var(--green);color:#fff}
+.researchMeta{color:#267552;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.landingInfo .landingAbout h3{margin:7px 0 6px;font-size:1.22rem;line-height:1.27;letter-spacing:-.025em}
+.landingInfo .landingAbout h3+p{font-size:.9rem}
+.researchMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:17px}
+.researchMetrics div{padding:12px 10px;border-radius:12px;background:#f0f6ed}
+.researchMetrics strong{display:block;color:#176243;font-size:1.2rem;letter-spacing:-.04em;line-height:1.1}
+.researchMetrics span{display:block;margin-top:5px;color:#63776b;font-size:.7rem;line-height:1.3}
+.researchSource{display:inline-flex;margin-top:15px;color:#176243;font-size:.75rem;font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .landingInfo ol{display:grid;gap:8px;margin:18px 0 0;padding:0;list-style:none;color:#1d6045;font-weight:700;font-size:.9rem}
 .landingInfo li{padding:9px 11px;border-radius:10px;background:#eef5eb}
 .routeLoader{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#06271ff5;opacity:0;pointer-events:none;transition:opacity .25s ease}
@@ -284,7 +295,7 @@ form .hint{margin-top:-6px}
  .foot>div{width:100%;justify-content:space-between;padding-top:16px;border-top:1px solid #ffffff40}
 }
 @media(max-width:510px){
- .wrap{width:91%}.landingNav{min-height:70px}.landingLanguage span{display:none}.landingLanguage button{min-width:38px;min-height:33px}.landingMain{padding-bottom:55px}.landingHero h1{font-size:clamp(2.8rem,13vw,4.2rem);margin-top:18px}.landingHero>p{font-size:1rem}.landingStart{width:100%;margin-top:25px}.landingPreview{min-height:225px;padding:14px}.landingOrb{inset:0 23px 50px}.landingOrb span{font-size:4.4rem}.landingPreviewCard{min-width:0;flex:1}.landingInfo article{padding:22px 20px}.landingInfo h2{font-size:1.5rem}
+ .wrap{width:91%}.landingNav{min-height:70px}.landingLanguage span{display:none}.landingLanguage button{min-width:38px;min-height:33px}.landingMain{padding-bottom:55px}.landingHero h1{font-size:clamp(2.8rem,13vw,4.2rem);margin-top:18px}.landingHero>p{font-size:1rem}.landingStart{width:100%;margin-top:25px}.landingPreview{min-height:225px;padding:14px}.landingOrb{inset:0 23px 50px}.landingOrb span{font-size:4.4rem}.landingPreviewCard{min-width:0;flex:1}.landingInfo article{padding:22px 20px}.landingInfo h2{font-size:1.5rem}.researchMetrics{grid-template-columns:1fr 1fr}.researchMetrics div:last-child{grid-column:1/-1}.researchTabs button{padding-inline:9px}
  .top{min-height:69px;gap:4px}.brand{gap:7px}.donguMark{width:154px;border-radius:10px}
  .impact{min-height:38px;font-size:.82rem;gap:6px;padding:0 12px}.right{gap:5px}
  .hero{background-position:center}
