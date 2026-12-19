@@ -60,6 +60,7 @@ function header(page){
 }
 function footer(){return `<footer><div class="wrap foot">${brand}<span>CampusHack 2026 · Manisa</span><div><a href="#nasil">Nasıl çalışır?</a>${act('about','Proje hakkında','text')}</div></div></footer>`}
 let landingLang=(()=>{try{return localStorage.getItem('dongu-lang')==='en'?'en':'tr'}catch{return 'tr'}})();
+let entryConsent=(()=>{try{return localStorage.getItem('dongu-entry-consent-v1')==='accepted'}catch{return false}})();
 const landingText={
  tr:{eyebrow:'COP31 · SIFIR ATIK',title:'Döngüye hoş geldin.',lead:'Üretim fazlasını, kullanılabilir ham maddeyi ve mutfaktaki kaynakları daha akıllı kullanmak için tasarlanmış bir sıfır atık prototipi.',enter:'Ana sayfaya geç',hint:'Kurumsal malzeme pazarı, bireysel mutfak takibi ve Engelsiz yaşam alanlarını keşfet.',about:'Proje hakkında',aboutText:'Döngü; işletmelerin üretim fazlasını değerlendirmesine, bireylerin mutfak kaynaklarını takip etmesine ve sosyal faydayı görünür kılmasına yardımcı olan bir CampusHack prototipidir.',how:'Nasıl çalışır?',howText:'Uygulama, kurumsal ilanları ve bireysel kayıtları tek bir akışta düzenler. Veriler bu prototipte cihazındaki tarayıcıda saklanır; gerçek teslimat veya ödeme işlemi yapılmaz.',step1:'1 · Malzemeyi veya kaydı ekle',step2:'2 · Uygun seçenekleri karşılaştır',step3:'3 · Etkini takip et',language:'Dil',loading:'Ana sayfa hazırlanıyor…'},
  en:{eyebrow:'COP31 · ZERO WASTE',title:'Welcome to the loop.',lead:'A zero-waste prototype designed to help use surplus production, reusable raw materials and household resources more intelligently.',enter:'Enter the home page',hint:'Explore the business material market, personal kitchen tracking and Accessible life spaces.',about:'About the project',aboutText:'Döngü is a CampusHack prototype that helps businesses evaluate surplus production, individuals track kitchen resources and make social impact visible.',how:'How it works',howText:'The app brings business listings and personal records into one simple flow. In this prototype, data stays in your browser; no real delivery or payment is processed.',step1:'1 · Add a material or record',step2:'2 · Compare suitable options',step3:'3 · Track your impact',language:'Language',loading:'Preparing the home page…'}
@@ -71,6 +72,9 @@ const researchData={
 function researchPanel(topic='food'){
  const r=researchData[landingLang][topic]||researchData[landingLang].food;
  return `<div class="researchTabs"><button type="button" data-act="research" data-id="food" class="${topic==='food'?'active':''}">${researchData[landingLang].food.tab}</button><button type="button" data-act="research" data-id="resources" class="${topic==='resources'?'active':''}">${researchData[landingLang].resources.tab}</button></div><div class="researchMeta">${r.tag}</div><h3>${r.title}</h3><p>${r.desc}</p><div class="researchMetrics">${r.metrics.map(([value,label])=>`<div><strong>${value}</strong><span>${label}</span></div>`).join('')}</div><a class="researchSource" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.source} ↗</a>`
+}
+function consentOverlay(){
+ return `<div class="consentBackdrop"><section class="consentCard" role="dialog" aria-modal="true" aria-labelledby="consentTitle"><div class="landingIcon">✓</div><h2 id="consentTitle">Siteye giriş onayı</h2><p class="consentLead">Döngü, sıfır atık temalı bir CampusHack prototipidir. Devam etmeden önce aşağıdaki bilgilendirmeleri onayla.</p><form id="entryConsentForm"><label class="consentCheck"><input type="checkbox" name="prototype" required><span>Uygulamanın prototip olduğunu; şu anda ödeme, gerçek teslimat, bağış makbuzu veya kurum onayı işlemediğini okudum.</span></label><label class="consentCheck"><input type="checkbox" name="dataNotice" required><span>Telefon ve e-posta gibi bilgilerin ilan iletişimi amacıyla kullanılabileceğini, bu prototipte kayıtların tarayıcıda yerel tutulduğunu anladım.</span></label><p class="consentNote">Bu ekran bir hukuki danışmanlık yerine geçmez. Yayına almadan önce veri sorumlusu bilgileri ve ayrıntılı KVKK aydınlatma metni eklenmelidir.</p><button type="submit" class="btn consentSubmit">Onayla ve siteye gir</button></form></section></div>`
 }
 function landing(){
  const t=landingText[landingLang];
@@ -176,7 +180,7 @@ function render(){
  const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p],isLanding=!p||p==='giris';
  app.className=isLanding?'landing':page?'inner':'front';
  app.dataset.page=isLanding?'giris':p||'anasayfa';
- app.innerHTML=isLanding?landing():(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer();
+ app.innerHTML=(isLanding?landing():(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer())+(entryConsent?'':consentOverlay());
  document.documentElement.lang=landingLang;
  document.title=(isLanding?'Döngü · Sıfır atık':({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü')
 }
@@ -311,6 +315,7 @@ document.addEventListener('change',e=>{
 modal.addEventListener('click',e=>{if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target,v=Object.fromEntries(new FormData(f));for(let k in v)v[k]=v[k].trim();
+ if(f.getAttribute('id')==='entryConsentForm'){entryConsent=true;try{localStorage.setItem('dongu-entry-consent-v1','accepted')}catch{}render();return}
  if(['expenseForm','planForm'].includes(f.getAttribute('id'))){saveFinance(f.getAttribute('id'),v);return}
  if(f.getAttribute('id')==='listingForm'){state.listings.unshift({...v,kg:+v.kg,price:+v.price,id:id()});clearFilters();tab='mine';save('İlan bu tarayıcıya kaydedildi.')}
  if(f.getAttribute('id')==='budgetForm'){state.budget=+v.budget;save('Bütçe güncellendi.')}
