@@ -171,6 +171,11 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .supportCard{border:1px solid var(--line);border-radius:22px;padding:24px;background:#fff;min-width:0}
 .supportCard h3{margin:15px 0 8px}
 .supportCard p{min-height:84px}
+.needs{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+.needs>b{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.needs>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.needs span{background:#eaf2e7;color:#205737;border-radius:999px;padding:5px 9px;font-size:.8rem;font-weight:700}
+.needsNote{margin-top:16px}
 .supportCard dl{margin:18px 0;border-top:1px solid var(--line);padding-top:14px}
 .supportCard dl div+div{margin-top:9px}
 .supportCard dt{font-size:.78rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
