@@ -1,6 +1,6 @@
 # Döngü · Sıfır Atık ve İklim Uygulaması
 
-[Yayındaki site](https://dongu-sifir-atik-mcb-31.tangyflag32.chatgpt.site) · Sürüm 9 · Git kaydı `e87ad5c80dae26959108d1a4ea9f2b3138505a99`
+[Yayındaki site](https://dongu-sifir-atik-mcb-31.tangyflag32.chatgpt.site) · Sürüm 10 · Git kaydı `98bf5e140f272b4a49b322359124ef5026849d5d`
 
 ## Yerelde çalıştırma
 
