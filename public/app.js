@@ -63,6 +63,7 @@ function header(page){
 }
 function footer(){const t=ui();return `<footer><div class="wrap foot">${brand}<span>CampusHack 2026 · Manisa</span><div><a href="#nasil">${t.footerHow}</a>${act('about',t.about,'text')}${act('consent',t.consent,'text')}</div></div></footer>`}
 let landingLang=(()=>{try{return localStorage.getItem('dongu-lang')==='en'?'en':'tr'}catch{return 'tr'}})();
+const nativeApp=()=>Boolean(window.Capacitor?.isNativePlatform?.());
 // Demo sürümünde giriş onayı kalıcı tutulmaz; her yeni sayfa girişinde yeniden gösterilir.
 let entryConsent=false;
 const landingText={
@@ -236,10 +237,10 @@ function engelsiz(){
 }
 const metrics=arr=>arr.map(([label,v])=>`<div class="metric"><span>${label}</span><strong>${v}</strong></div>`).join('');
 function render(){
- const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p],isLanding=!p||p==='giris';
- app.className=isLanding?'landing':page?'inner':'front';
- app.dataset.page=isLanding?'giris':p||'anasayfa';
- app.innerHTML=translateHtml((isLanding?landing():(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer())+(entryConsent?'':consentOverlay()));
+ const p=path(),page={kurumsal:business,bireysel:pantry,etki:impact,engelsiz}[p],isLanding=!p||p==='giris',skipLanding=isLanding&&nativeApp(),showLanding=isLanding&&!skipLanding;
+ app.className=showLanding?'landing':page?'inner':'front';
+ app.dataset.page=showLanding?'giris':p||'anasayfa';
+ app.innerHTML=translateHtml((showLanding?landing():(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer())+(entryConsent?'':consentOverlay()));
  document.documentElement.lang=landingLang;
  const pageTitle=landingLang==='en'?({kurumsal:'Material market',bireysel:pantryTab==='finance'?'My budget':pantryTab==='prices'?'Price tracking':pantryTab==='diet'?'Nutrition guide':'My kitchen',etki:'Impact dashboard',engelsiz:'Accessible life'}[p]||'Home')+' · Döngü':({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':pantryTab==='diet'?'Beslenme rehberi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü';
  document.title=isLanding?'Döngü · Sıfır atık':pageTitle
