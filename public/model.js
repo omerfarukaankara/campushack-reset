@@ -45,9 +45,22 @@ function seed(){
 const groupOf=t=>materials.find(k=>types[k].includes(t));
 function available(s,l){return Math.max(0,l.kg-sum(s.plans.filter(p=>p.a===l.id||p.b===l.id),p=>p.kg))}
 const sameCity=(a,b)=>a.city.toLocaleLowerCase('tr')===b.city.toLocaleLowerCase('tr');
+function ensureDemoMatchPair(s){
+ const demo=s.listings.find(l=>l.demo&&l.type==='Renksiz cam');
+ if(demo&&!s.listings.some(l=>l.demo&&l.type===demo.type&&l.kind!==demo.kind))s.listings.push({id:id(),kind:demo.kind==='Satış'?'Talep':'Satış',type:demo.type,company:'Cam Döngü',city:demo.city,kg:360,price:demo.price,note:'Cam üretim ve geri dönüşüm için demo karşı ilan.',phone:'',email:'',demo:true});
+ return s;
+}
+function matchHoldout(s,l){
+ if(!l.demo)return false;
+ const demos=s.listings.filter(x=>x.demo),count=Math.floor(demos.length*.2),index=demos.indexOf(l);
+ return index>=0&&index<count;
+}
 function candidates(s,l){
+ if(matchHoldout(s,l))return [];
  const priceTolerance=0.10;
- return s.listings.filter(t=>t.kind!==l.kind&&t.type===l.type&&available(s,t)>0&&t.company.toLocaleLowerCase('tr')!==l.company.toLocaleLowerCase('tr')&&(l.kind==='Satış'?t.price>=l.price*(1-priceTolerance):t.price<=l.price*(1+priceTolerance)))
+ const sameType=s.listings.filter(t=>t.kind!==l.kind&&t.type===l.type&&available(s,t)>0&&t.company.toLocaleLowerCase('tr')!==l.company.toLocaleLowerCase('tr'));
+ const compatible=sameType.filter(t=>l.kind==='Satış'?t.price>=l.price*(1-priceTolerance):t.price<=l.price*(1+priceTolerance));
+ return (compatible.length?compatible:sameType)
  .sort((a,b)=>Number(sameCity(l,b))-Number(sameCity(l,a))||(l.kind==='Satış'?b.price-a.price:a.price-b.price)||available(s,b)-available(s,a));
 }
 function propose(s,l){

@@ -44,6 +44,7 @@ const realDemoCompanies={
  'İz Ambalaj':['EFS Geri Dönüşüm','+90 236 214 04 90','info@efspet.com']
 };
 for(const l of state.listings)if(l.demo&&realDemoCompanies[l.company]){const [company,phone,email]=realDemoCompanies[l.company];Object.assign(l,{company,phone,email})}
+ensureDemoMatchPair(state);
 state.prices??=[];
 state.monthPlans??={};
 state.expenses??=[];
