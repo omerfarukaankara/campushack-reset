@@ -58,7 +58,7 @@ function matchHoldout(s,l){
 function candidates(s,l){
  if(matchHoldout(s,l))return [];
  const priceTolerance=0.10;
- const sameType=s.listings.filter(t=>t.kind!==l.kind&&t.type===l.type&&available(s,t)>0&&t.company.toLocaleLowerCase('tr')!==l.company.toLocaleLowerCase('tr'));
+ const sameType=s.listings.filter(t=>t.kind!==l.kind&&t.type===l.type&&available(s,t)>0&&(l.demo||t.company.toLocaleLowerCase('tr')!==l.company.toLocaleLowerCase('tr')));
  const compatible=sameType.filter(t=>l.kind==='Satış'?t.price>=l.price*(1-priceTolerance):t.price<=l.price*(1+priceTolerance));
  return (compatible.length?compatible:sameType)
  .sort((a,b)=>Number(sameCity(l,b))-Number(sameCity(l,a))||(l.kind==='Satış'?b.price-a.price:a.price-b.price)||available(s,b)-available(s,a));
