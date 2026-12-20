@@ -149,7 +149,7 @@ const nutritionCatalog=[
  ['yumurta',143,12.6,.7,9.5,0,56,1.8,138,142,0,1.8,50],['pirinç',360,7.1,80,.7,1.3,28,1.2,115,1,0,0,100],['makarna',350,12,70,1.5,3,21,1.3,223,6,0,0,100],
  ['elma',52,.3,14,.2,2.4,6,.1,107,1,4.6,0,150],['muz',89,1.1,23,.3,2.6,5,.3,358,1,8.7,0,120],['yulaf',389,16.9,66.3,6.9,10.6,54,4.7,429,2,0,0,100],
  ['mercimek',352,24.6,63.4,1.1,10.7,56,6.5,677,6,4.5,0,100],['nohut',364,19.3,60.7,6,17.4,105,6.2,875,24,4,0,100],['tavuk',165,31,0,3.6,0,15,1.3,256,74,0,0.1,100],
- ['peynir',350,22,3,28,0,700,.2,100,120,0,1.5,30],['ekmek',265,9,49,3.2,2.7,100,3.6,230,491,0,0,40]
+ ['peynir',350,22,3,28,0,700,.2,100,120,0,1.5,30],['ekmek',265,9,49,3.2,2.7,100,3.6,230,491,0,0,40],['süt',61,3.2,4.8,3.3,0,113,.03,132,43,0,.45,200],['biber',20,.9,4.6,.2,1.7,10,.3,175,3,80,0,75],['havuç',41,.9,9.6,.2,2.8,33,.3,320,69,5.9,0,70],['bezelye',81,5.4,14.5,.4,5.7,25,1.5,244,5,40,0,80]
 ].map(([key,kcal,protein,carb,fat,fiber,calcium,iron,potassium,sodium,vitC,b12,serving])=>({key,kcal,protein,carb,fat,fiber,calcium,iron,potassium,sodium,vitC,b12,serving}));
 function foodRef(name){const q=String(name||'').toLocaleLowerCase('tr');return nutritionCatalog.find(x=>q.includes(x.key))}
 function foodGrams(i,ref){const qty=Number(i.qty)||0;const unit=String(i.unit||'').toLocaleLowerCase('tr');if(unit==='kg')return qty*1000;if(unit==='g')return qty;if(unit==='ml'||unit==='l')return qty*(unit==='l'?1000:1);if(unit==='adet')return qty*(ref?.serving||100);if(unit==='demet')return qty*100;if(unit==='paket')return qty*100;return qty*100}
@@ -266,14 +266,16 @@ function foodForm(i){
  two(select('Tarih türü','label',['STT','TETT','Tahmini'],i?.label),input('Takip edilecek tarih','date','type="date"',i?.date))+
  '<p class="hint">STT son tüketim tarihi, TETT tavsiye edilen tüketim tarihidir. Etiketsiz ürünlerde tahmini bir kontrol tarihi seçin.</p>','Kaydet',i?act('removeItem','Ürünü sil','danger','delete',i.id):''))
 }
+const recipePortions={ıspanak:100,yumurta:100,domates:150,makarna:80,yoğurt:150,elma:150,pirinç:75,havuç:80,bezelye:80,ekmek:60,peynir:40,yulaf:50,muz:100,süt:200,biber:80};
+function recipeMacros(names){const t={kcal:0,protein:0,carb:0,fat:0};for(const name of names){const ref=foodRef(name),grams=recipePortions[name]||ref?.serving||100;if(!ref)continue;const ratio=grams/100;t.kcal+=ref.kcal*ratio;t.protein+=ref.protein*ratio;t.carb+=ref.carb*ratio;t.fat+=ref.fat*ratio}return {kcal:Math.round(t.kcal),protein:n(t.protein),carb:n(t.carb),fat:n(t.fat)}}
 function recipes(){
  const active=stats(state).active.filter(i=>days(i.date)>=0);
  const ideas=[['Ispanaklı yumurta',['ıspanak','yumurta'],'Ispanağı sotele, yumurtaları ekleyip iyice pişir.'],['Domatesli makarna',['domates','makarna'],'Rendelenmiş domatesi zeytinyağıyla pişir ve haşlanmış makarnayla karıştır.'],['Yoğurtlu ıspanak',['yoğurt','ıspanak'],'Sotelenmiş ıspanağı soğutup yoğurtla karıştır. Üzerine nane serpebilirsin.'],['Elmalı yoğurt',['elma','yoğurt'],'Elmayı doğra, yoğurdun içine ekle ve tarçınla tamamla.'],['Sebzeli pilav',['pirinç','havuç','bezelye'],'Sebzeleri doğrayıp sotele. Pirinci ve suyu ekleyerek pişir.'],['Peynirli tost',['ekmek','peynir'],'Peyniri ekmek dilimlerinin arasına yerleştir ve kızart.'],['Muzlu yulaf',['yulaf','muz','süt'],'Süt ile yulafı pişir. Dilimlenmiş muz ekle.'],['Menemen',['domates','yumurta','biber'],'Biber ve domatesi sotele. Yumurtaları ekleyip iyice pişir.']];
  const mapped=ideas.map(([title,names,tip])=>{
  const found=names.map(t=>active.find(i=>i.name.toLocaleLowerCase('tr').includes(t)));
- return {title,names,tip,missing:names.filter((t,k)=>!found[k]),near:found.filter(i=>i&&days(i.date)<=3).length}
+ return {title,names,tip,missing:names.filter((t,k)=>!found[k]),near:found.filter(i=>i&&days(i.date)<=3).length,macros:recipeMacros(names)}
  }).filter(x=>x.names.length>x.missing.length).sort((a,b)=>a.missing.length-b.missing.length||b.near-a.near);
- popup('Yemek fikirleri','<p>Mutfağındaki ürünlere göre öneriler. Tarihi geçmiş ürünler eşleşmeye dahil edilmez.</p>'+(mapped.slice(0,5).map(x=>`<div class="pair"><b>${x.title}</b><p>${x.names.join(' · ')}</p><span>${x.missing.length?'Listende eksik olanlar · '+x.missing.join(', '):'Ana malzemeler mevcut'}</span><p>${x.tip}</p></div>`).join('')||empty('Uygun tarif bulunamadı','Tarif listesindeki malzemelerle eşleşen bir ürün yok. Yeni ürünler ekleyebilirsin.')))
+ popup('Yemek fikirleri','<p>Mutfağındaki ürünlere göre öneriler. Tarihi geçmiş ürünler eşleşmeye dahil edilmez. Makrolar varsayılan tek porsiyon ve yaklaşık gıda değerlerine göredir.</p>'+(mapped.slice(0,5).map(x=>`<div class="pair"><b>${x.title}</b><p>${x.names.join(' · ')}</p><span>${x.missing.length?'Listende eksik olanlar · '+x.missing.join(', '):'Ana malzemeler mevcut'}</span><p class="recipeMacros">Yaklaşık ${x.macros.kcal} kcal · Protein ${x.macros.protein} g · Karbonhidrat ${x.macros.carb} g · Yağ ${x.macros.fat} g</p><p>${x.tip}</p></div>`).join('')||empty('Uygun tarif bulunamadı','Tarif listesindeki malzemelerle eşleşen bir ürün yok. Yeni ürünler ekleyebilirsin.')))
 }
 function confirmAction(title,desc,action,key=''){popup(title,`<p>${desc}</p><div class="submit">${act('close','Vazgeç','plain')}${act(action,'Onayla','btn','',key)}</div>`)}
 function download(){
