@@ -47,6 +47,7 @@ for(const l of state.listings)if(l.demo&&realDemoCompanies[l.company]){const [co
 state.prices??=[];
 state.monthPlans??={};
 state.expenses??=[];
+state.dietProfile??={pattern:'Karma',regularity:'Düzenli',plants:'Bazen',processed:'Bazen',goal:'Dengeli beslenme'};
 function toast(msg){const el=$('#toast');el.textContent=msg;el.hidden=false;clearTimeout(toastId);toastId=setTimeout(()=>el.hidden=true,3600)}
 function save(msg){
  try{localStorage.setItem(key,JSON.stringify(state));localOK=true}catch{localOK=false}
@@ -143,11 +144,38 @@ function plans(){
  return `<div class="panel"><div class="row"><h3>Planlanan dağılım</h3><strong>${money(stats(state).worth)}</strong></div><p>Malzeme bedeli satış fiyatına göre hesaplanır. Nakliye hariçtir. Planlar hiçbir işletmeye gönderilmez.</p>${state.plans.map(p=>`<div class="dataRow"><div><b>${safe(listing(p.a).type)} · ${n(p.kg)} kg</b><p>${safe(listing(p.a).company)} → ${safe(listing(p.b).company)}${p.demo?' · Örnek':''}</p></div><strong>${money(p.kg*p.price)}</strong>${small('cancelPlan','Plandan çıkar','delete',p.id)}</div>`).join('')}</div>`
 }
 const item=i=>state.items.find(x=>x.id===i);
+function dietAdvice(p){
+ const advice=[
+  ['Tabak dengesi','Ana öğünlerinde sebze veya meyve, tam tahıl ya da bulgur/pirinç ve protein kaynağını birlikte düşün. Porsiyonları açlık ve tokluk sinyaline göre ayarla.'],
+  ['Mutfağındaki ürünü önce değerlendir','Tarihi yaklaşan ürünü haftalık planına al; artan yemeği güvenli şekilde soğutup sakla ve tekrar ısıtırken tamamen ısıt.']
+ ];
+ if(p.plants==='Nadiren')advice.push(['Sebze ve meyveyi artır','Her ana öğüne mevsiminde bir sebze eklemeyi ve ara öğünde bir meyve seçmeyi dene. Küçük ve sürdürülebilir bir artış hedefle.']);
+ if(p.processed==='Sık')advice.push(['Hazır ürünleri azalt','Şeker, tuz ve doymuş yağ içeriğini etiketlerden karşılaştır. Her gün bir paketli atıştırmalığı yoğurt, meyve, kuruyemiş veya evde hazırlanmış bir seçenekle değiştirmeyi dene.']);
+ if(p.regularity==='Düzensiz')advice.push(['Öğün düzeni kur','Yoğun günler için yoğurt, meyve, kurubaklagil salatası veya tam tahıllı bir seçenek gibi planlı alternatifler hazırla; uzun süre aç kalıp hızlı seçim yapmamaya çalış.']);
+ if(p.pattern==='Vejetaryen'||p.pattern==='Vegan')advice.push(['Bitkisel çeşitliliği koru','Kurubaklagil, tam tahıl, sebze, meyve, yağlı tohum ve zenginleştirilmiş ürünleri çeşitlendir. Vegan veya kısıtlı beslenmede demir, B12 ve diğer gereksinimleri diyetisyenle planla.']);
+ if(p.goal==='Bütçeyi koruma')advice.push(['Bütçe dostu seçim','Mevsim ürünleri, kuru baklagiller, bulgur ve yulaf gibi uzun ömürlü temel gıdaları planlı al. Önce mutfaktaki ürünleri tüketmek hem bütçeyi hem israfı azaltır.']);
+ if(p.goal==='İsrafı azaltma')advice.push(['İsrafı ölç','Alışverişten önce mutfağındaki ürünleri kontrol et, küçük porsiyonla başla ve israf olarak işaretlediğin ürünlerin nedenini not al.']);
+ return advice.slice(0,5);
+}
+function dietPage(menu){
+ const p=state.dietProfile||{pattern:'Karma',regularity:'Düzenli',plants:'Bazen',processed:'Bazen',goal:'Dengeli beslenme'};
+ const advice=dietAdvice(p);
+ return intro('Bireysel','Beslenme rehberi','Yemek alışkanlıklarını seç; sana genel, uygulanabilir ve israfı azaltan öneriler hazırlayalım.', '')+menu+
+ `<section class="dietGrid"><div class="panel"><div class="badge">${ic('heart',24)}</div><h2>Alışkanlıklarını seç</h2><p>Bu kısa profil tıbbi değerlendirme yapmaz; yalnızca genel önerilerin önceliğini belirler.</p>${form('dietForm',
+ select('Beslenme düzenin','pattern',['Karma','Vejetaryen','Vegan'],p.pattern)+
+ select('Öğün düzenin','regularity',['Düzenli','Düzensiz'],p.regularity)+
+ select('Sebze ve meyve tüketimin','plants',['Her gün','Bazen','Nadiren'],p.plants)+
+ select('Paketli veya şekerli ürün tüketimin','processed',['Nadiren','Bazen','Sık'],p.processed)+
+ select('Önceliğin','goal',['Dengeli beslenme','Bütçeyi koruma','İsrafı azaltma'],p.goal)+
+ '<p class="hint">Alerji, gebelik, diyabet, böbrek hastalığı veya başka bir sağlık durumun varsa bu önerileri diyetisyen/hekime danışmadan kişisel plan yerine kullanma.</p>','Önerilerimi güncelle')}</div>
+ <div class="panel dietResult"><div class="eyebrow">Profiline göre</div><h2>Bugün için küçük adımlar</h2><div class="dietAdvice">${advice.map(([title,text])=>`<article><strong>${title}</strong><p>${text}</p></article>`).join('')}</div><p class="hint">Öneriler genel bilgilendirmedir; kişiye özel diyet, teşhis veya tedavi yerine geçmez.</p><a class="researchSource" href="https://hsgm.saglik.gov.tr/depo/birimler/saglikli-beslenme-ve-hareketli-hayat-db/Dokumanlar/Rehberler/Turkiye_Beslenme_Rehber_TUBER_2022_min.pdf" target="_blank" rel="noopener noreferrer">Kaynak: Türkiye Beslenme Rehberi (TÜBER) 2022 ↗</a></div></section>`;
+}
 function pantry(){
  const s=stats(state),diff=state.budget-s.spent;
- const menu=`<div class="tabs pantryMenu">${[['active','Mutfağım',''],['finance',ic('wallet',17)+' Bütçem','?butce'],['prices',ic('chart',17)+' Fiyat takibi','?fiyat'],['near','Yaklaşanlar ('+s.near.length+')','?yaklasan'],['history','Geçmiş','?gecmis']].map(([key,name,ref])=>`<a href="#bireysel${ref}" ${key===pantryTab?'aria-current="page"':''}>${name}</a>`).join('')}</div>`;
+ const menu=`<div class="tabs pantryMenu">${[['active','Mutfağım',''],['finance',ic('wallet',17)+' Bütçem','?butce'],['prices',ic('chart',17)+' Fiyat takibi','?fiyat'],['diet',ic('heart',17)+' Beslenme rehberi','?beslenme'],['near','Yaklaşanlar ('+s.near.length+')','?yaklasan'],['history','Geçmiş','?gecmis']].map(([key,name,ref])=>`<a href="#bireysel${ref}" ${key===pantryTab?'aria-current="page"':''}>${name}</a>`).join('')}</div>`;
  if(pantryTab==='finance')return budgetPage(menu);
  if(pantryTab==='prices')return intro('Bireysel','Fiyat takibi','Bir ürün seç, fiyatının nasıl değiştiğini ve hangi markette daha ucuz olduğunu gör.',act('newPrice','Fiyat ekle','btn','add'))+menu+pricePage();
+ if(pantryTab==='diet')return dietPage(menu);
  return intro('Bireysel','Mutfağım','Alışverişini takip et, tarihi yaklaşan ürünleri önce kullan.',act('recipe','Yemek fikirleri','btn white','food')+act('newItem','Ürün ekle','btn','add'))+
  menu+note()+`<div class="stats kitchen"><div class="stat"><div class="row"><span>${ic('wallet',19)}Aylık mutfak bütçesi</span>${small('budget','Bütçeyi düzenle','edit')}</div><strong>${money(s.spent)} <em>/ ${money(state.budget)}</em></strong><div class="bar"><i style="width:${Math.min(100,s.spent/state.budget*100)}%;background:${diff<0?'#af4515':''}"></i></div><small>${diff<0?'Bütçe aşımı':'Kalan bütçe'} · ${money(Math.abs(diff))}</small></div>
  ${stat('Mutfağımdaki ürünler',s.active.length+' ürün','basket',s.over.length?s.over.length+' ürünün tarihi geçti.':'Tarihi geçmiş ürün yok.')}
@@ -190,13 +218,13 @@ function render(){
  app.dataset.page=isLanding?'giris':p||'anasayfa';
  app.innerHTML=(isLanding?landing():(page?header(p)+'<main class="wrap workspace" id="icerik" tabindex="-1">'+page()+'</main>':home())+footer())+(entryConsent?'':consentOverlay());
  document.documentElement.lang=landingLang;
- const pageTitle=landingLang==='en'?({kurumsal:'Material market',bireysel:pantryTab==='finance'?'My budget':pantryTab==='prices'?'Price tracking':'My kitchen',etki:'Impact dashboard',engelsiz:'Accessible life'}[p]||'Home')+' · Döngü':({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü';
+ const pageTitle=landingLang==='en'?({kurumsal:'Material market',bireysel:pantryTab==='finance'?'My budget':pantryTab==='prices'?'Price tracking':pantryTab==='diet'?'Nutrition guide':'My kitchen',etki:'Impact dashboard',engelsiz:'Accessible life'}[p]||'Home')+' · Döngü':({kurumsal:'Malzeme pazarı',bireysel:pantryTab==='finance'?'Bütçem':pantryTab==='prices'?'Fiyat takibi':pantryTab==='diet'?'Beslenme rehberi':'Mutfağım',etki:'Etki paneli',engelsiz:'Engelsiz yaşam'}[p]||'Kurumda ve evde sıfır atık')+' · Döngü';
  document.title=isLanding?'Döngü · Sıfır atık':pageTitle
 }
 function route(){
  if(modal.open)modal.close();
  if(path()==='icerik')return;
- kind='Tümü';cat='Tüm malzemeler';query='';tab='market';pantryTab=({'?butce':'finance','?fiyat':'prices','?yaklasan':'near','?gecmis':'history'})[location.hash.slice('#bireysel'.length)]||'active';
+ kind='Tümü';cat='Tüm malzemeler';query='';tab='market';pantryTab=({'?butce':'finance','?fiyat':'prices','?beslenme':'diet','?yaklasan':'near','?gecmis':'history'})[location.hash.slice('#bireysel'.length)]||'active';
  if(pantryTab==='finance')initBudgetView();
  document.body.classList.remove('appLoading');
  render();if(path()==='nasil')$('#nasil').scrollIntoView();else window.scrollTo(0,0)
@@ -329,6 +357,7 @@ document.addEventListener('submit',e=>{
  if(['expenseForm','planForm'].includes(f.getAttribute('id'))){saveFinance(f.getAttribute('id'),v);return}
  if(f.getAttribute('id')==='listingForm'){state.listings.unshift({...v,kg:+v.kg,price:+v.price,id:id()});clearFilters();tab='mine';save('İlan bu tarayıcıya kaydedildi.')}
  if(f.getAttribute('id')==='budgetForm'){state.budget=+v.budget;save('Bütçe güncellendi.')}
+ if(f.getAttribute('id')==='dietForm'){state.dietProfile={pattern:v.pattern,regularity:v.regularity,plants:v.plants,processed:v.processed,goal:v.goal};save('Beslenme önerileri güncellendi.');return}
  if(f.getAttribute('id')==='priceForm'){savePrice(v);return}
  if(f.getAttribute('id')==='itemForm'){
  const row={...v,qty:+v.qty,price:+v.price};
