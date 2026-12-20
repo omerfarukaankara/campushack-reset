@@ -46,7 +46,8 @@ const groupOf=t=>materials.find(k=>types[k].includes(t));
 function available(s,l){return Math.max(0,l.kg-sum(s.plans.filter(p=>p.a===l.id||p.b===l.id),p=>p.kg))}
 const sameCity=(a,b)=>a.city.toLocaleLowerCase('tr')===b.city.toLocaleLowerCase('tr');
 function candidates(s,l){
- return s.listings.filter(t=>t.kind!==l.kind&&t.type===l.type&&available(s,t)>0&&t.company.toLocaleLowerCase('tr')!==l.company.toLocaleLowerCase('tr')&&(l.kind==='Satış'?t.price>=l.price:t.price<=l.price))
+ const priceTolerance=0.10;
+ return s.listings.filter(t=>t.kind!==l.kind&&t.type===l.type&&available(s,t)>0&&t.company.toLocaleLowerCase('tr')!==l.company.toLocaleLowerCase('tr')&&(l.kind==='Satış'?t.price>=l.price*(1-priceTolerance):t.price<=l.price*(1+priceTolerance)))
  .sort((a,b)=>Number(sameCity(l,b))-Number(sameCity(l,a))||(l.kind==='Satış'?b.price-a.price:a.price-b.price)||available(s,b)-available(s,a));
 }
 function propose(s,l){
