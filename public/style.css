@@ -215,6 +215,8 @@ select{appearance:none;padding-right:36px;cursor:pointer;background:white url("d
 .cardbottom{margin-top:18px;border-top:1px solid var(--line);padding-top:17px;gap:8px;flex-wrap:wrap}
 .btn.light{background:var(--mint);color:var(--green);font-size:.885rem;padding:9px 16px;min-height:40px}
 .btn.light:hover,.small:hover{background:#c5e5cd}
+.listing .cardbottom .btn.light{background:#eef0f1;color:#56616a;border:1px solid #d7dde1}
+.listing .cardbottom .btn.light:hover{background:#dfe4e7;color:#414b53}
 .empty{text-align:center;padding:48px 18px;grid-column:1/-1}
 .empty h3{margin:13px auto 8px}
 .empty .btn,.report .btn{margin-top:22px}
